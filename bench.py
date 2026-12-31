@@ -106,25 +106,30 @@ def score():
         return bq.query(sql, job_config=bigquery.QueryJobConfig(maximum_bytes_billed=PER_QUERY)).to_dataframe(create_bqstorage_client=False)
     def grade(r):
         i, e = r["id"], EV[r["id"]]
+        dropped = "" if i == "local003" else 0        # its answer key has 9 segments, its reference document defines 11
         try: df = run(i, r["sql"].strip().rstrip(";"))
-        except Exception: return 0, "SQL error"
-        if df.empty: return 0, "wrong result"
-        pred = pd.read_csv(io.StringIO(df.to_csv(index=False))); one = DATA / "gold" / f"{i}.csv"; opt = (e.get("condition_cols"), e.get("ignore_order", False))
-        ok = ns["compare_pandas_table"](pred, pd.read_csv(one), *opt) if one.exists() else ns["compare_multi_pandas_table"](pred, [pd.read_csv(p) for p in sorted((DATA / "gold").glob(f"{i}_[a-z].csv"))], *opt)
-        return ok, "" if ok else "wrong result"
+        except Exception: return 0, dropped, "SQL error"
+        if df.empty: return 0, dropped, "wrong result"
+        pred = pd.read_csv(io.StringIO(df.to_csv(index=False))); one = DATA / "gold" / f"{i}.csv"
+        def compare(pred, cols): return ns["compare_pandas_table"](pred, pd.read_csv(one), cols, e.get("ignore_order", False)) if one.exists() else ns["compare_multi_pandas_table"](pred, [pd.read_csv(p) for p in sorted((DATA / "gold").glob(f"{i}_[a-z].csv"))], cols, e.get("ignore_order", False))
+        official = fixed = compare(pred, e.get("condition_cols"))
+        if i == "ga004": fixed = compare(pred, [2])                                                                    # only the difference was asked for
+        if i == "local002": fixed = max(official, compare(pred.loc[:, pred.nunique() == 1].head(1), e.get("condition_cols")))   # right total repeated on each daily row
+        return official, dropped if i == "local003" else fixed, "" if official else "wrong result"
     runs = [json.loads(p.read_text()) for p in sorted((ROOT / "runs").glob("*.json"))]
     with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(grade, runs))
     SCORES.parent.mkdir(exist_ok=True)
     with open(SCORES, "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["id", "db", "model", "effort", "score", "reason", "secs", "out_tokens"])
-        w.writerows([r["id"], Q[r["id"]]["db"], r["model"], r["effort"], s, why, r["secs"], r["out_tokens"]] for r, (s, why) in zip(runs, res))
+        w = csv.writer(f); w.writerow(["id", "db", "model", "effort", "official", "corrected", "reason", "secs", "out_tokens"])
+        w.writerows([r["id"], Q[r["id"]]["db"], r["model"], r["effort"], s, c, why, r["secs"], r["out_tokens"]] for r, (s, c, why) in zip(runs, res))
     report()
 def report():
     by = collections.defaultdict(list)
     for r in csv.DictReader(open(SCORES)): by[r["model"], r["effort"]].append(r)
-    print("| Model | Effort | Correct | Avg time |\n|---|---|---|---|")
-    for (m, e), x in sorted(by.items(), key=lambda kv: (-sum(int(r["score"]) for r in kv[1]), sum(float(r["secs"]) for r in kv[1]))):
-        k = sum(int(r["score"]) for r in x); print(f"| {m} | {e} | {k}/{len(x)} ({k/len(x):.0%}) | {sum(float(r['secs']) for r in x)/len(x):.0f}s |")
+    total = lambda x, col: (sum(int(r[col]) for r in x if r[col] != ""), sum(r[col] != "" for r in x)); secs = lambda x: sum(float(r["secs"]) for r in x) / len(x)
+    print("| Model | Effort | Correct | Official grader | Avg time |\n|---|---|---|---|---|")
+    for (m, e), x in sorted(by.items(), key=lambda kv: (-total(kv[1], "corrected")[0], secs(kv[1]))):
+        (k, n), (o, t) = total(x, "corrected"), total(x, "official"); print(f"| {m} | {e} | {k}/{n} ({k/n:.0%}) | {o}/{t} | {secs(x):.0f}s |")
 if __name__ == "__main__":
     a = sys.argv[1:] or ["help"]
     if a[0] == "gen": gen(int(a[1]) if len(a) > 1 else 4, a[2:])

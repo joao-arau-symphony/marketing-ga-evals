@@ -1,302 +1,302 @@
-id,db,model,effort,score,reason,secs,out_tokens
-bq001,ga360,claude-opus-5-5,high,1,,12.1,902
-bq001,ga360,claude-opus-5-5,xhigh,1,,21.6,2385
-bq001,ga360,claude-opus-5-6,high,1,,10.2,1062
-bq001,ga360,claude-opus-5-6,xhigh,1,,13.8,1538
-bq001,ga360,claude-sonnet-5-6,high,1,,9.7,1380
-bq001,ga360,claude-sonnet-5-6,xhigh,1,,9.8,1494
-bq001,ga360,gpt-6.3-astra,xhigh,1,,10.7,348
-bq002,ga360,claude-opus-5-5,high,0,wrong result,12.7,1203
-bq002,ga360,claude-opus-5-5,xhigh,0,wrong result,19.8,2147
-bq002,ga360,claude-opus-5-6,high,0,SQL error,11.5,1337
-bq002,ga360,claude-opus-5-6,xhigh,0,wrong result,14.1,1710
-bq002,ga360,claude-sonnet-5-6,high,0,wrong result,17.6,2597
-bq002,ga360,claude-sonnet-5-6,xhigh,0,wrong result,25.3,4059
-bq002,ga360,gpt-6.3-astra,xhigh,0,SQL error,20.6,835
-bq003,ga360,claude-opus-5-5,high,0,wrong result,15.2,1545
-bq003,ga360,claude-opus-5-5,xhigh,0,wrong result,19.7,2256
-bq003,ga360,claude-opus-5-6,high,1,,12.2,1459
-bq003,ga360,claude-opus-5-6,xhigh,1,,16.0,1928
-bq003,ga360,claude-sonnet-5-6,high,1,,11.6,1676
-bq003,ga360,claude-sonnet-5-6,xhigh,1,,15.5,2675
-bq003,ga360,gpt-6.3-astra,xhigh,1,,12.1,403
-bq004,ga360,claude-opus-5-5,high,1,,10.9,1087
-bq004,ga360,claude-opus-5-5,xhigh,1,,13.3,1288
-bq004,ga360,claude-opus-5-6,high,1,,9.7,1005
-bq004,ga360,claude-opus-5-6,xhigh,1,,14.5,1482
-bq004,ga360,claude-sonnet-5-6,high,1,,7.5,985
-bq004,ga360,claude-sonnet-5-6,xhigh,1,,14.5,2292
-bq004,ga360,gpt-6.3-astra,xhigh,1,,18.8,487
-bq008,ga360,claude-opus-5-5,high,0,wrong result,15.2,1401
-bq008,ga360,claude-opus-5-5,xhigh,1,,34.2,3929
-bq008,ga360,claude-opus-5-6,high,0,wrong result,15.5,1573
-bq008,ga360,claude-opus-5-6,xhigh,0,wrong result,16.7,1798
-bq008,ga360,claude-sonnet-5-6,high,1,,18.1,2835
-bq008,ga360,claude-sonnet-5-6,xhigh,0,wrong result,21.4,3331
-bq008,ga360,gpt-6.3-astra,xhigh,0,wrong result,9.9,299
-bq009,ga360,claude-opus-5-5,high,0,wrong result,14.2,1456
-bq009,ga360,claude-opus-5-5,xhigh,0,wrong result,17.6,1958
-bq009,ga360,claude-opus-5-6,high,0,wrong result,8.4,864
-bq009,ga360,claude-opus-5-6,xhigh,0,wrong result,12.8,1314
-bq009,ga360,claude-sonnet-5-6,high,0,wrong result,12.3,1672
-bq009,ga360,claude-sonnet-5-6,xhigh,0,wrong result,34.2,5228
-bq009,ga360,gpt-6.3-astra,xhigh,0,wrong result,29.2,404
-bq010,ga360,claude-opus-5-5,high,0,wrong result,9.0,763
-bq010,ga360,claude-opus-5-5,xhigh,1,,15.2,1615
-bq010,ga360,claude-opus-5-6,high,1,,10.2,966
-bq010,ga360,claude-opus-5-6,xhigh,1,,13.6,1492
-bq010,ga360,claude-sonnet-5-6,high,1,,11.5,1698
-bq010,ga360,claude-sonnet-5-6,xhigh,1,,15.6,2401
-bq010,ga360,gpt-6.3-astra,xhigh,1,,17.9,697
-bq011,ga4,claude-opus-5-5,high,1,,11.9,1174
-bq011,ga4,claude-opus-5-5,xhigh,1,,37.9,4367
-bq011,ga4,claude-opus-5-6,high,1,,12.3,1374
-bq011,ga4,claude-opus-5-6,xhigh,1,,17.4,2089
-bq011,ga4,claude-sonnet-5-6,high,1,,10.9,1613
-bq011,ga4,claude-sonnet-5-6,xhigh,1,,13.1,2098
-bq011,ga4,gpt-6.3-astra,xhigh,1,,31.7,1422
-bq268,ga360,claude-opus-5-5,high,1,,20.2,2354
-bq268,ga360,claude-opus-5-5,xhigh,1,,24.7,3059
-bq268,ga360,claude-opus-5-6,high,1,,13.5,1546
-bq268,ga360,claude-opus-5-6,xhigh,1,,20.4,2536
-bq268,ga360,claude-sonnet-5-6,high,1,,11.8,1644
-bq268,ga360,claude-sonnet-5-6,xhigh,1,,14.6,2330
-bq268,ga360,gpt-6.3-astra,xhigh,1,,21.7,915
-bq269,ga360,claude-opus-5-5,high,1,,6.5,520
-bq269,ga360,claude-opus-5-5,xhigh,1,,13.0,1542
-bq269,ga360,claude-opus-5-6,high,1,,9.5,496
-bq269,ga360,claude-opus-5-6,xhigh,1,,6.6,680
-bq269,ga360,claude-sonnet-5-6,high,1,,7.3,857
-bq269,ga360,claude-sonnet-5-6,xhigh,1,,8.9,1316
-bq269,ga360,gpt-6.3-astra,xhigh,1,,19.7,269
-bq270,ga360,claude-opus-5-5,high,1,,15.6,1551
-bq270,ga360,claude-opus-5-5,xhigh,0,wrong result,39.1,4510
-bq270,ga360,claude-opus-5-6,high,1,,11.6,1319
-bq270,ga360,claude-opus-5-6,xhigh,0,wrong result,23.9,2897
-bq270,ga360,claude-sonnet-5-6,high,0,wrong result,9.7,1381
-bq270,ga360,claude-sonnet-5-6,xhigh,0,wrong result,29.1,4647
-bq270,ga360,gpt-6.3-astra,xhigh,0,wrong result,27.3,828
-bq275,ga360,claude-opus-5-5,high,0,wrong result,13.2,1526
-bq275,ga360,claude-opus-5-5,xhigh,0,wrong result,20.2,2367
-bq275,ga360,claude-opus-5-6,high,0,wrong result,10.8,1138
-bq275,ga360,claude-opus-5-6,xhigh,0,wrong result,14.3,1667
-bq275,ga360,claude-sonnet-5-6,high,0,wrong result,9.8,1524
-bq275,ga360,claude-sonnet-5-6,xhigh,0,wrong result,12.3,1909
-bq275,ga360,gpt-6.3-astra,xhigh,0,wrong result,12.4,426
-bq374,ga360,claude-opus-5-5,high,0,wrong result,14.8,1621
-bq374,ga360,claude-opus-5-5,xhigh,0,wrong result,24.2,2880
-bq374,ga360,claude-opus-5-6,high,0,wrong result,13.6,1522
-bq374,ga360,claude-opus-5-6,xhigh,0,wrong result,15.9,1914
-bq374,ga360,claude-sonnet-5-6,high,0,wrong result,12.2,1706
-bq374,ga360,claude-sonnet-5-6,xhigh,0,wrong result,15.3,2446
-bq374,ga360,gpt-6.3-astra,xhigh,0,wrong result,31.5,1388
-bq397,ecommerce,claude-opus-5-5,high,0,wrong result,12.0,1139
-bq397,ecommerce,claude-opus-5-5,xhigh,0,wrong result,24.9,2750
-bq397,ecommerce,claude-opus-5-6,high,0,wrong result,7.9,868
-bq397,ecommerce,claude-opus-5-6,xhigh,0,wrong result,13.1,1399
-bq397,ecommerce,claude-sonnet-5-6,high,1,,12.9,1720
-bq397,ecommerce,claude-sonnet-5-6,xhigh,1,,15.2,2316
-bq397,ecommerce,gpt-6.3-astra,xhigh,0,wrong result,11.2,373
-bq402,ecommerce,claude-opus-5-5,high,1,,5.9,432
-bq402,ecommerce,claude-opus-5-5,xhigh,1,,9.2,934
-bq402,ecommerce,claude-opus-5-6,high,1,,5.1,439
-bq402,ecommerce,claude-opus-5-6,xhigh,1,,7.4,660
-bq402,ecommerce,claude-sonnet-5-6,high,1,,4.9,532
-bq402,ecommerce,claude-sonnet-5-6,xhigh,1,,10.7,1544
-bq402,ecommerce,gpt-6.3-astra,xhigh,1,,7.3,168
-ga001,ga4,claude-opus-5-5,high,1,,6.7,603
-ga001,ga4,claude-opus-5-5,xhigh,1,,13.7,1021
-ga001,ga4,claude-opus-5-6,high,1,,8.2,902
-ga001,ga4,claude-opus-5-6,xhigh,1,,9.7,1033
-ga001,ga4,claude-sonnet-5-6,high,1,,8.1,1125
-ga001,ga4,claude-sonnet-5-6,xhigh,1,,15.3,2356
-ga001,ga4,gpt-6.3-astra,xhigh,1,,11.7,406
-ga002,ga4,claude-opus-5-5,high,1,,11.3,1257
-ga002,ga4,claude-opus-5-5,xhigh,1,,14.8,1599
-ga002,ga4,claude-opus-5-6,high,1,,10.8,1153
-ga002,ga4,claude-opus-5-6,xhigh,1,,11.8,1468
-ga002,ga4,claude-sonnet-5-6,high,1,,9.0,1237
-ga002,ga4,claude-sonnet-5-6,xhigh,1,,14.2,2153
-ga002,ga4,gpt-6.3-astra,xhigh,1,,17.3,714
-ga004,ga4,claude-opus-5-5,high,1,,8.8,806
-ga004,ga4,claude-opus-5-5,xhigh,0,wrong result,11.3,1118
-ga004,ga4,claude-opus-5-6,high,0,wrong result,7.7,821
-ga004,ga4,claude-opus-5-6,xhigh,0,wrong result,8.5,960
-ga004,ga4,claude-sonnet-5-6,high,0,wrong result,7.7,953
-ga004,ga4,claude-sonnet-5-6,xhigh,0,wrong result,13.0,1937
-ga004,ga4,gpt-6.3-astra,xhigh,0,wrong result,7.5,194
-ga006,ga4,claude-opus-5-5,high,1,,5.2,474
-ga006,ga4,claude-opus-5-5,xhigh,1,,9.8,901
-ga006,ga4,claude-opus-5-6,high,1,,6.4,575
-ga006,ga4,claude-opus-5-6,xhigh,1,,8.4,816
-ga006,ga4,claude-sonnet-5-6,high,1,,6.8,926
-ga006,ga4,claude-sonnet-5-6,xhigh,1,,10.3,1575
-ga006,ga4,gpt-6.3-astra,xhigh,1,,9.3,278
-ga007,ga4,claude-opus-5-5,high,1,,19.4,2192
-ga007,ga4,claude-opus-5-5,xhigh,1,,21.8,2615
-ga007,ga4,claude-opus-5-6,high,1,,11.0,1363
-ga007,ga4,claude-opus-5-6,xhigh,1,,14.6,1853
-ga007,ga4,claude-sonnet-5-6,high,1,,12.7,1851
-ga007,ga4,claude-sonnet-5-6,xhigh,1,,26.8,4348
-ga007,ga4,gpt-6.3-astra,xhigh,1,,17.3,706
-ga008,ga4,claude-opus-5-5,high,1,,7.2,725
-ga008,ga4,claude-opus-5-5,xhigh,1,,11.1,1174
-ga008,ga4,claude-opus-5-6,high,1,,8.6,921
-ga008,ga4,claude-opus-5-6,xhigh,1,,12.1,1253
-ga008,ga4,claude-sonnet-5-6,high,1,,7.8,847
-ga008,ga4,claude-sonnet-5-6,xhigh,1,,12.1,1861
-ga008,ga4,gpt-6.3-astra,xhigh,1,,12.6,455
-ga009,ga4,claude-opus-5-5,high,1,,7.9,687
-ga009,ga4,claude-opus-5-5,xhigh,1,,12.3,1242
-ga009,ga4,claude-opus-5-6,high,0,wrong result,7.5,709
-ga009,ga4,claude-opus-5-6,xhigh,0,wrong result,10.1,1149
-ga009,ga4,claude-sonnet-5-6,high,0,wrong result,7.3,1023
-ga009,ga4,claude-sonnet-5-6,xhigh,0,wrong result,14.5,2200
-ga009,ga4,gpt-6.3-astra,xhigh,0,wrong result,10.5,334
-ga010,ga4,claude-opus-5-5,high,0,wrong result,30.3,3827
-ga010,ga4,claude-opus-5-5,xhigh,0,wrong result,67.0,8349
-ga010,ga4,claude-opus-5-6,high,0,wrong result,36.4,4779
-ga010,ga4,claude-opus-5-6,xhigh,0,wrong result,47.0,6192
-ga010,ga4,claude-sonnet-5-6,high,0,wrong result,27.5,4804
-ga010,ga4,claude-sonnet-5-6,xhigh,0,wrong result,43.0,7401
-ga010,ga4,gpt-6.3-astra,xhigh,0,wrong result,74.2,3528
-ga011,ga4,claude-opus-5-5,high,1,,17.8,1939
-ga011,ga4,claude-opus-5-5,xhigh,1,,28.4,3261
-ga011,ga4,claude-opus-5-6,high,1,,12.3,1280
-ga011,ga4,claude-opus-5-6,xhigh,1,,14.2,1569
-ga011,ga4,claude-sonnet-5-6,high,1,,11.3,1585
-ga011,ga4,claude-sonnet-5-6,xhigh,1,,17.3,2863
-ga011,ga4,gpt-6.3-astra,xhigh,1,,24.4,1051
-ga012,ga4,claude-opus-5-5,high,0,wrong result,11.8,1279
-ga012,ga4,claude-opus-5-5,xhigh,0,wrong result,19.7,2042
-ga012,ga4,claude-opus-5-6,high,1,,12.8,1377
-ga012,ga4,claude-opus-5-6,xhigh,1,,15.9,1801
-ga012,ga4,claude-sonnet-5-6,high,1,,12.3,1734
-ga012,ga4,claude-sonnet-5-6,xhigh,1,,19.5,3007
-ga012,ga4,gpt-6.3-astra,xhigh,1,,23.6,1012
-ga013,ga4,claude-opus-5-5,high,1,,26.0,2920
-ga013,ga4,claude-opus-5-5,xhigh,1,,75.0,8977
-ga013,ga4,claude-opus-5-6,high,1,,17.3,2073
-ga013,ga4,claude-opus-5-6,xhigh,1,,31.6,4000
-ga013,ga4,claude-sonnet-5-6,high,1,,33.3,5208
-ga013,ga4,claude-sonnet-5-6,xhigh,1,,43.2,7320
-ga013,ga4,gpt-6.3-astra,xhigh,1,,22.8,953
-ga014,ga4,claude-opus-5-5,high,0,wrong result,32.1,3949
-ga014,ga4,claude-opus-5-5,xhigh,0,wrong result,38.0,5110
-ga014,ga4,claude-opus-5-6,high,0,wrong result,28.5,3872
-ga014,ga4,claude-opus-5-6,xhigh,0,wrong result,40.7,5222
-ga014,ga4,claude-sonnet-5-6,high,0,wrong result,21.0,3721
-ga014,ga4,claude-sonnet-5-6,xhigh,0,wrong result,31.6,5563
-ga014,ga4,gpt-6.3-astra,xhigh,0,wrong result,47.2,2200
-ga017,ga4,claude-opus-5-5,high,1,,8.5,811
-ga017,ga4,claude-opus-5-5,xhigh,1,,10.2,991
-ga017,ga4,claude-opus-5-6,high,1,,10.8,998
-ga017,ga4,claude-opus-5-6,xhigh,1,,8.3,944
-ga017,ga4,claude-sonnet-5-6,high,1,,7.7,1036
-ga017,ga4,claude-sonnet-5-6,xhigh,1,,8.9,1277
-ga017,ga4,gpt-6.3-astra,xhigh,1,,10.7,239
-ga018,ga4,claude-opus-5-5,high,0,wrong result,24.1,3007
-ga018,ga4,claude-opus-5-5,xhigh,0,wrong result,44.7,5619
-ga018,ga4,claude-opus-5-6,high,0,wrong result,21.8,2813
-ga018,ga4,claude-opus-5-6,xhigh,0,wrong result,29.5,3944
-ga018,ga4,claude-sonnet-5-6,high,1,,34.5,5591
-ga018,ga4,claude-sonnet-5-6,xhigh,0,wrong result,52.6,9003
-ga018,ga4,gpt-6.3-astra,xhigh,0,wrong result,43.8,1689
-ga031,ga4,claude-opus-5-5,high,0,wrong result,10.1,637
-ga031,ga4,claude-opus-5-5,xhigh,0,wrong result,18.1,2211
-ga031,ga4,claude-opus-5-6,high,0,wrong result,8.5,885
-ga031,ga4,claude-opus-5-6,xhigh,0,wrong result,11.4,1160
-ga031,ga4,claude-sonnet-5-6,high,0,wrong result,13.1,1906
-ga031,ga4,claude-sonnet-5-6,xhigh,1,,19.6,3131
-ga031,ga4,gpt-6.3-astra,xhigh,1,,13.6,500
-ga032,ga4,claude-opus-5-5,high,1,,22.8,2764
-ga032,ga4,claude-opus-5-5,xhigh,1,,45.5,5434
-ga032,ga4,claude-opus-5-6,high,0,wrong result,25.0,3019
-ga032,ga4,claude-opus-5-6,xhigh,0,wrong result,33.3,4189
-ga032,ga4,claude-sonnet-5-6,high,0,wrong result,22.0,3429
-ga032,ga4,claude-sonnet-5-6,xhigh,0,wrong result,39.6,6458
-ga032,ga4,gpt-6.3-astra,xhigh,0,wrong result,24.1,1043
-local002,E_commerce,claude-opus-5-5,high,1,,17.2,1836
-local002,E_commerce,claude-opus-5-5,xhigh,1,,24.6,2874
-local002,E_commerce,claude-opus-5-6,high,1,,13.2,1571
-local002,E_commerce,claude-opus-5-6,xhigh,1,,20.4,2603
-local002,E_commerce,claude-sonnet-5-6,high,0,wrong result,19.2,2770
-local002,E_commerce,claude-sonnet-5-6,xhigh,1,,21.9,3745
-local002,E_commerce,gpt-6.3-astra,xhigh,1,,28.5,1245
-local003,E_commerce,claude-opus-5-5,high,0,wrong result,26.1,3115
-local003,E_commerce,claude-opus-5-5,xhigh,0,wrong result,42.2,5284
-local003,E_commerce,claude-opus-5-6,high,0,wrong result,20.0,2664
-local003,E_commerce,claude-opus-5-6,xhigh,0,wrong result,23.7,3163
-local003,E_commerce,claude-sonnet-5-6,high,0,wrong result,19.6,3204
-local003,E_commerce,claude-sonnet-5-6,xhigh,0,wrong result,28.5,5077
-local003,E_commerce,gpt-6.3-astra,xhigh,0,wrong result,63.1,3001
-local004,E_commerce,claude-opus-5-5,high,1,,10.2,1069
-local004,E_commerce,claude-opus-5-5,xhigh,1,,14.4,1737
-local004,E_commerce,claude-opus-5-6,high,1,,8.6,960
-local004,E_commerce,claude-opus-5-6,xhigh,1,,9.2,1074
-local004,E_commerce,claude-sonnet-5-6,high,1,,7.4,899
-local004,E_commerce,claude-sonnet-5-6,xhigh,1,,10.7,1537
-local004,E_commerce,gpt-6.3-astra,xhigh,0,wrong result,13.0,480
-local028,Brazilian_E_Commerce,claude-opus-5-5,high,1,,7.1,654
-local028,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,,11.8,1170
-local028,Brazilian_E_Commerce,claude-opus-5-6,high,1,,10.0,1188
-local028,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,10.6,1222
-local028,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,7.4,1021
-local028,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,9.5,1379
-local028,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,11.5,409
-local029,Brazilian_E_Commerce,claude-opus-5-5,high,1,,9.0,708
-local029,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,,17.6,2199
-local029,Brazilian_E_Commerce,claude-opus-5-6,high,1,,9.9,1188
-local029,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,16.2,1946
-local029,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,11.8,1739
-local029,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,12.7,2039
-local029,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,12.5,409
-local030,Brazilian_E_Commerce,claude-opus-5-5,high,1,,7.1,521
-local030,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,,11.4,1128
-local030,Brazilian_E_Commerce,claude-opus-5-6,high,1,,7.6,778
-local030,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,9.8,968
-local030,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,8.6,1127
-local030,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,10.5,1327
-local030,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,9.0,258
-local031,Brazilian_E_Commerce,claude-opus-5-5,high,1,,7.3,692
-local031,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,,11.4,1168
-local031,Brazilian_E_Commerce,claude-opus-5-6,high,1,,10.8,1063
-local031,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,10.5,1068
-local031,Brazilian_E_Commerce,claude-sonnet-5-6,high,0,wrong result,6.2,728
-local031,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,10.7,1539
-local031,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,11.9,406
-local032,Brazilian_E_Commerce,claude-opus-5-5,high,1,,17.8,1416
-local032,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,wrong result,22.9,2750
-local032,Brazilian_E_Commerce,claude-opus-5-6,high,0,wrong result,12.1,1389
-local032,Brazilian_E_Commerce,claude-opus-5-6,xhigh,0,wrong result,12.1,1458
-local032,Brazilian_E_Commerce,claude-sonnet-5-6,high,0,wrong result,10.1,1518
-local032,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,0,wrong result,14.7,2278
-local032,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,24.5,1066
-local034,Brazilian_E_Commerce,claude-opus-5-5,high,0,wrong result,7.6,575
-local034,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,wrong result,11.5,1098
-local034,Brazilian_E_Commerce,claude-opus-5-6,high,1,,10.1,1044
-local034,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,11.6,1209
-local034,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,6.8,828
-local034,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,9.9,1496
-local034,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,18.5,237
-local035,Brazilian_E_Commerce,claude-opus-5-5,high,1,,12.4,1280
-local035,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,,16.4,1753
-local035,Brazilian_E_Commerce,claude-opus-5-6,high,1,,11.5,1246
-local035,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,36.6,3996
-local035,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,11.8,1747
-local035,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,31.6,3524
-local035,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,14.2,551
-local037,Brazilian_E_Commerce,claude-opus-5-5,high,0,wrong result,7.8,739
-local037,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,wrong result,13.3,994
-local037,Brazilian_E_Commerce,claude-opus-5-6,high,1,,10.2,1083
-local037,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,,11.5,1270
-local037,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,,6.9,933
-local037,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,,10.0,1496
-local037,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,,15.0,295
-local286,electronic_sales,claude-opus-5-5,high,0,wrong result,22.5,2606
-local286,electronic_sales,claude-opus-5-5,xhigh,1,,22.1,2604
-local286,electronic_sales,claude-opus-5-6,high,1,,12.6,1620
-local286,electronic_sales,claude-opus-5-6,xhigh,1,,17.9,2256
-local286,electronic_sales,claude-sonnet-5-6,high,0,wrong result,15.4,2389
-local286,electronic_sales,claude-sonnet-5-6,xhigh,0,wrong result,18.9,3296
-local286,electronic_sales,gpt-6.3-astra,xhigh,0,wrong result,33.6,1503
+id,db,model,effort,official,corrected,reason,secs,out_tokens
+bq001,ga360,claude-opus-5-5,high,1,1,,12.1,902
+bq001,ga360,claude-opus-5-5,xhigh,1,1,,21.6,2385
+bq001,ga360,claude-opus-5-6,high,1,1,,10.2,1062
+bq001,ga360,claude-opus-5-6,xhigh,1,1,,13.8,1538
+bq001,ga360,claude-sonnet-5-6,high,1,1,,9.7,1380
+bq001,ga360,claude-sonnet-5-6,xhigh,1,1,,9.8,1494
+bq001,ga360,gpt-6.3-astra,xhigh,1,1,,10.7,348
+bq002,ga360,claude-opus-5-5,high,0,0,wrong result,12.7,1203
+bq002,ga360,claude-opus-5-5,xhigh,0,0,wrong result,19.8,2147
+bq002,ga360,claude-opus-5-6,high,0,0,SQL error,11.5,1337
+bq002,ga360,claude-opus-5-6,xhigh,0,0,wrong result,14.1,1710
+bq002,ga360,claude-sonnet-5-6,high,0,0,wrong result,17.6,2597
+bq002,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,25.3,4059
+bq002,ga360,gpt-6.3-astra,xhigh,0,0,SQL error,20.6,835
+bq003,ga360,claude-opus-5-5,high,0,0,wrong result,15.2,1545
+bq003,ga360,claude-opus-5-5,xhigh,0,0,wrong result,19.7,2256
+bq003,ga360,claude-opus-5-6,high,1,1,,12.2,1459
+bq003,ga360,claude-opus-5-6,xhigh,1,1,,16.0,1928
+bq003,ga360,claude-sonnet-5-6,high,1,1,,11.6,1676
+bq003,ga360,claude-sonnet-5-6,xhigh,1,1,,15.5,2675
+bq003,ga360,gpt-6.3-astra,xhigh,1,1,,12.1,403
+bq004,ga360,claude-opus-5-5,high,1,1,,10.9,1087
+bq004,ga360,claude-opus-5-5,xhigh,1,1,,13.3,1288
+bq004,ga360,claude-opus-5-6,high,1,1,,9.7,1005
+bq004,ga360,claude-opus-5-6,xhigh,1,1,,14.5,1482
+bq004,ga360,claude-sonnet-5-6,high,1,1,,7.5,985
+bq004,ga360,claude-sonnet-5-6,xhigh,1,1,,14.5,2292
+bq004,ga360,gpt-6.3-astra,xhigh,1,1,,18.8,487
+bq008,ga360,claude-opus-5-5,high,0,0,wrong result,15.2,1401
+bq008,ga360,claude-opus-5-5,xhigh,1,1,,34.2,3929
+bq008,ga360,claude-opus-5-6,high,0,0,wrong result,15.5,1573
+bq008,ga360,claude-opus-5-6,xhigh,0,0,wrong result,16.7,1798
+bq008,ga360,claude-sonnet-5-6,high,1,1,,18.1,2835
+bq008,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,21.4,3331
+bq008,ga360,gpt-6.3-astra,xhigh,0,0,wrong result,9.9,299
+bq009,ga360,claude-opus-5-5,high,0,0,wrong result,14.2,1456
+bq009,ga360,claude-opus-5-5,xhigh,0,0,wrong result,17.6,1958
+bq009,ga360,claude-opus-5-6,high,0,0,wrong result,8.4,864
+bq009,ga360,claude-opus-5-6,xhigh,0,0,wrong result,12.8,1314
+bq009,ga360,claude-sonnet-5-6,high,0,0,wrong result,12.3,1672
+bq009,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,34.2,5228
+bq009,ga360,gpt-6.3-astra,xhigh,0,0,wrong result,29.2,404
+bq010,ga360,claude-opus-5-5,high,0,0,wrong result,9.0,763
+bq010,ga360,claude-opus-5-5,xhigh,1,1,,15.2,1615
+bq010,ga360,claude-opus-5-6,high,1,1,,10.2,966
+bq010,ga360,claude-opus-5-6,xhigh,1,1,,13.6,1492
+bq010,ga360,claude-sonnet-5-6,high,1,1,,11.5,1698
+bq010,ga360,claude-sonnet-5-6,xhigh,1,1,,15.6,2401
+bq010,ga360,gpt-6.3-astra,xhigh,1,1,,17.9,697
+bq011,ga4,claude-opus-5-5,high,1,1,,11.9,1174
+bq011,ga4,claude-opus-5-5,xhigh,1,1,,37.9,4367
+bq011,ga4,claude-opus-5-6,high,1,1,,12.3,1374
+bq011,ga4,claude-opus-5-6,xhigh,1,1,,17.4,2089
+bq011,ga4,claude-sonnet-5-6,high,1,1,,10.9,1613
+bq011,ga4,claude-sonnet-5-6,xhigh,1,1,,13.1,2098
+bq011,ga4,gpt-6.3-astra,xhigh,1,1,,31.7,1422
+bq268,ga360,claude-opus-5-5,high,1,1,,20.2,2354
+bq268,ga360,claude-opus-5-5,xhigh,1,1,,24.7,3059
+bq268,ga360,claude-opus-5-6,high,1,1,,13.5,1546
+bq268,ga360,claude-opus-5-6,xhigh,1,1,,20.4,2536
+bq268,ga360,claude-sonnet-5-6,high,1,1,,11.8,1644
+bq268,ga360,claude-sonnet-5-6,xhigh,1,1,,14.6,2330
+bq268,ga360,gpt-6.3-astra,xhigh,1,1,,21.7,915
+bq269,ga360,claude-opus-5-5,high,1,1,,6.5,520
+bq269,ga360,claude-opus-5-5,xhigh,1,1,,13.0,1542
+bq269,ga360,claude-opus-5-6,high,1,1,,9.5,496
+bq269,ga360,claude-opus-5-6,xhigh,1,1,,6.6,680
+bq269,ga360,claude-sonnet-5-6,high,1,1,,7.3,857
+bq269,ga360,claude-sonnet-5-6,xhigh,1,1,,8.9,1316
+bq269,ga360,gpt-6.3-astra,xhigh,1,1,,19.7,269
+bq270,ga360,claude-opus-5-5,high,1,1,,15.6,1551
+bq270,ga360,claude-opus-5-5,xhigh,0,0,wrong result,39.1,4510
+bq270,ga360,claude-opus-5-6,high,1,1,,11.6,1319
+bq270,ga360,claude-opus-5-6,xhigh,0,0,wrong result,23.9,2897
+bq270,ga360,claude-sonnet-5-6,high,0,0,wrong result,9.7,1381
+bq270,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,29.1,4647
+bq270,ga360,gpt-6.3-astra,xhigh,0,0,wrong result,27.3,828
+bq275,ga360,claude-opus-5-5,high,0,0,wrong result,13.2,1526
+bq275,ga360,claude-opus-5-5,xhigh,0,0,wrong result,20.2,2367
+bq275,ga360,claude-opus-5-6,high,0,0,wrong result,10.8,1138
+bq275,ga360,claude-opus-5-6,xhigh,0,0,wrong result,14.3,1667
+bq275,ga360,claude-sonnet-5-6,high,0,0,wrong result,9.8,1524
+bq275,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,12.3,1909
+bq275,ga360,gpt-6.3-astra,xhigh,0,0,wrong result,12.4,426
+bq374,ga360,claude-opus-5-5,high,0,0,wrong result,14.8,1621
+bq374,ga360,claude-opus-5-5,xhigh,0,0,wrong result,24.2,2880
+bq374,ga360,claude-opus-5-6,high,0,0,wrong result,13.6,1522
+bq374,ga360,claude-opus-5-6,xhigh,0,0,wrong result,15.9,1914
+bq374,ga360,claude-sonnet-5-6,high,0,0,wrong result,12.2,1706
+bq374,ga360,claude-sonnet-5-6,xhigh,0,0,wrong result,15.3,2446
+bq374,ga360,gpt-6.3-astra,xhigh,0,0,wrong result,31.5,1388
+bq397,ecommerce,claude-opus-5-5,high,0,0,wrong result,12.0,1139
+bq397,ecommerce,claude-opus-5-5,xhigh,0,0,wrong result,24.9,2750
+bq397,ecommerce,claude-opus-5-6,high,0,0,wrong result,7.9,868
+bq397,ecommerce,claude-opus-5-6,xhigh,0,0,wrong result,13.1,1399
+bq397,ecommerce,claude-sonnet-5-6,high,1,1,,12.9,1720
+bq397,ecommerce,claude-sonnet-5-6,xhigh,1,1,,15.2,2316
+bq397,ecommerce,gpt-6.3-astra,xhigh,0,0,wrong result,11.2,373
+bq402,ecommerce,claude-opus-5-5,high,1,1,,5.9,432
+bq402,ecommerce,claude-opus-5-5,xhigh,1,1,,9.2,934
+bq402,ecommerce,claude-opus-5-6,high,1,1,,5.1,439
+bq402,ecommerce,claude-opus-5-6,xhigh,1,1,,7.4,660
+bq402,ecommerce,claude-sonnet-5-6,high,1,1,,4.9,532
+bq402,ecommerce,claude-sonnet-5-6,xhigh,1,1,,10.7,1544
+bq402,ecommerce,gpt-6.3-astra,xhigh,1,1,,7.3,168
+ga001,ga4,claude-opus-5-5,high,1,1,,6.7,603
+ga001,ga4,claude-opus-5-5,xhigh,1,1,,13.7,1021
+ga001,ga4,claude-opus-5-6,high,1,1,,8.2,902
+ga001,ga4,claude-opus-5-6,xhigh,1,1,,9.7,1033
+ga001,ga4,claude-sonnet-5-6,high,1,1,,8.1,1125
+ga001,ga4,claude-sonnet-5-6,xhigh,1,1,,15.3,2356
+ga001,ga4,gpt-6.3-astra,xhigh,1,1,,11.7,406
+ga002,ga4,claude-opus-5-5,high,1,1,,11.3,1257
+ga002,ga4,claude-opus-5-5,xhigh,1,1,,14.8,1599
+ga002,ga4,claude-opus-5-6,high,1,1,,10.8,1153
+ga002,ga4,claude-opus-5-6,xhigh,1,1,,11.8,1468
+ga002,ga4,claude-sonnet-5-6,high,1,1,,9.0,1237
+ga002,ga4,claude-sonnet-5-6,xhigh,1,1,,14.2,2153
+ga002,ga4,gpt-6.3-astra,xhigh,1,1,,17.3,714
+ga004,ga4,claude-opus-5-5,high,1,1,,8.8,806
+ga004,ga4,claude-opus-5-5,xhigh,0,1,wrong result,11.3,1118
+ga004,ga4,claude-opus-5-6,high,0,1,wrong result,7.7,821
+ga004,ga4,claude-opus-5-6,xhigh,0,1,wrong result,8.5,960
+ga004,ga4,claude-sonnet-5-6,high,0,1,wrong result,7.7,953
+ga004,ga4,claude-sonnet-5-6,xhigh,0,1,wrong result,13.0,1937
+ga004,ga4,gpt-6.3-astra,xhigh,0,1,wrong result,7.5,194
+ga006,ga4,claude-opus-5-5,high,1,1,,5.2,474
+ga006,ga4,claude-opus-5-5,xhigh,1,1,,9.8,901
+ga006,ga4,claude-opus-5-6,high,1,1,,6.4,575
+ga006,ga4,claude-opus-5-6,xhigh,1,1,,8.4,816
+ga006,ga4,claude-sonnet-5-6,high,1,1,,6.8,926
+ga006,ga4,claude-sonnet-5-6,xhigh,1,1,,10.3,1575
+ga006,ga4,gpt-6.3-astra,xhigh,1,1,,9.3,278
+ga007,ga4,claude-opus-5-5,high,1,1,,19.4,2192
+ga007,ga4,claude-opus-5-5,xhigh,1,1,,21.8,2615
+ga007,ga4,claude-opus-5-6,high,1,1,,11.0,1363
+ga007,ga4,claude-opus-5-6,xhigh,1,1,,14.6,1853
+ga007,ga4,claude-sonnet-5-6,high,1,1,,12.7,1851
+ga007,ga4,claude-sonnet-5-6,xhigh,1,1,,26.8,4348
+ga007,ga4,gpt-6.3-astra,xhigh,1,1,,17.3,706
+ga008,ga4,claude-opus-5-5,high,1,1,,7.2,725
+ga008,ga4,claude-opus-5-5,xhigh,1,1,,11.1,1174
+ga008,ga4,claude-opus-5-6,high,1,1,,8.6,921
+ga008,ga4,claude-opus-5-6,xhigh,1,1,,12.1,1253
+ga008,ga4,claude-sonnet-5-6,high,1,1,,7.8,847
+ga008,ga4,claude-sonnet-5-6,xhigh,1,1,,12.1,1861
+ga008,ga4,gpt-6.3-astra,xhigh,1,1,,12.6,455
+ga009,ga4,claude-opus-5-5,high,1,1,,7.9,687
+ga009,ga4,claude-opus-5-5,xhigh,1,1,,12.3,1242
+ga009,ga4,claude-opus-5-6,high,0,0,wrong result,7.5,709
+ga009,ga4,claude-opus-5-6,xhigh,0,0,wrong result,10.1,1149
+ga009,ga4,claude-sonnet-5-6,high,0,0,wrong result,7.3,1023
+ga009,ga4,claude-sonnet-5-6,xhigh,0,0,wrong result,14.5,2200
+ga009,ga4,gpt-6.3-astra,xhigh,0,0,wrong result,10.5,334
+ga010,ga4,claude-opus-5-5,high,0,0,wrong result,30.3,3827
+ga010,ga4,claude-opus-5-5,xhigh,0,0,wrong result,67.0,8349
+ga010,ga4,claude-opus-5-6,high,0,0,wrong result,36.4,4779
+ga010,ga4,claude-opus-5-6,xhigh,0,0,wrong result,47.0,6192
+ga010,ga4,claude-sonnet-5-6,high,0,0,wrong result,27.5,4804
+ga010,ga4,claude-sonnet-5-6,xhigh,0,0,wrong result,43.0,7401
+ga010,ga4,gpt-6.3-astra,xhigh,0,0,wrong result,74.2,3528
+ga011,ga4,claude-opus-5-5,high,1,1,,17.8,1939
+ga011,ga4,claude-opus-5-5,xhigh,1,1,,28.4,3261
+ga011,ga4,claude-opus-5-6,high,1,1,,12.3,1280
+ga011,ga4,claude-opus-5-6,xhigh,1,1,,14.2,1569
+ga011,ga4,claude-sonnet-5-6,high,1,1,,11.3,1585
+ga011,ga4,claude-sonnet-5-6,xhigh,1,1,,17.3,2863
+ga011,ga4,gpt-6.3-astra,xhigh,1,1,,24.4,1051
+ga012,ga4,claude-opus-5-5,high,0,0,wrong result,11.8,1279
+ga012,ga4,claude-opus-5-5,xhigh,0,0,wrong result,19.7,2042
+ga012,ga4,claude-opus-5-6,high,1,1,,12.8,1377
+ga012,ga4,claude-opus-5-6,xhigh,1,1,,15.9,1801
+ga012,ga4,claude-sonnet-5-6,high,1,1,,12.3,1734
+ga012,ga4,claude-sonnet-5-6,xhigh,1,1,,19.5,3007
+ga012,ga4,gpt-6.3-astra,xhigh,1,1,,23.6,1012
+ga013,ga4,claude-opus-5-5,high,1,1,,26.0,2920
+ga013,ga4,claude-opus-5-5,xhigh,1,1,,75.0,8977
+ga013,ga4,claude-opus-5-6,high,1,1,,17.3,2073
+ga013,ga4,claude-opus-5-6,xhigh,1,1,,31.6,4000
+ga013,ga4,claude-sonnet-5-6,high,1,1,,33.3,5208
+ga013,ga4,claude-sonnet-5-6,xhigh,1,1,,43.2,7320
+ga013,ga4,gpt-6.3-astra,xhigh,1,1,,22.8,953
+ga014,ga4,claude-opus-5-5,high,0,0,wrong result,32.1,3949
+ga014,ga4,claude-opus-5-5,xhigh,0,0,wrong result,38.0,5110
+ga014,ga4,claude-opus-5-6,high,0,0,wrong result,28.5,3872
+ga014,ga4,claude-opus-5-6,xhigh,0,0,wrong result,40.7,5222
+ga014,ga4,claude-sonnet-5-6,high,0,0,wrong result,21.0,3721
+ga014,ga4,claude-sonnet-5-6,xhigh,0,0,wrong result,31.6,5563
+ga014,ga4,gpt-6.3-astra,xhigh,0,0,wrong result,47.2,2200
+ga017,ga4,claude-opus-5-5,high,1,1,,8.5,811
+ga017,ga4,claude-opus-5-5,xhigh,1,1,,10.2,991
+ga017,ga4,claude-opus-5-6,high,1,1,,10.8,998
+ga017,ga4,claude-opus-5-6,xhigh,1,1,,8.3,944
+ga017,ga4,claude-sonnet-5-6,high,1,1,,7.7,1036
+ga017,ga4,claude-sonnet-5-6,xhigh,1,1,,8.9,1277
+ga017,ga4,gpt-6.3-astra,xhigh,1,1,,10.7,239
+ga018,ga4,claude-opus-5-5,high,0,0,wrong result,24.1,3007
+ga018,ga4,claude-opus-5-5,xhigh,0,0,wrong result,44.7,5619
+ga018,ga4,claude-opus-5-6,high,0,0,wrong result,21.8,2813
+ga018,ga4,claude-opus-5-6,xhigh,0,0,wrong result,29.5,3944
+ga018,ga4,claude-sonnet-5-6,high,1,1,,34.5,5591
+ga018,ga4,claude-sonnet-5-6,xhigh,0,0,wrong result,52.6,9003
+ga018,ga4,gpt-6.3-astra,xhigh,0,0,wrong result,43.8,1689
+ga031,ga4,claude-opus-5-5,high,0,0,wrong result,10.1,637
+ga031,ga4,claude-opus-5-5,xhigh,0,0,wrong result,18.1,2211
+ga031,ga4,claude-opus-5-6,high,0,0,wrong result,8.5,885
+ga031,ga4,claude-opus-5-6,xhigh,0,0,wrong result,11.4,1160
+ga031,ga4,claude-sonnet-5-6,high,0,0,wrong result,13.1,1906
+ga031,ga4,claude-sonnet-5-6,xhigh,1,1,,19.6,3131
+ga031,ga4,gpt-6.3-astra,xhigh,1,1,,13.6,500
+ga032,ga4,claude-opus-5-5,high,1,1,,22.8,2764
+ga032,ga4,claude-opus-5-5,xhigh,1,1,,45.5,5434
+ga032,ga4,claude-opus-5-6,high,0,0,wrong result,25.0,3019
+ga032,ga4,claude-opus-5-6,xhigh,0,0,wrong result,33.3,4189
+ga032,ga4,claude-sonnet-5-6,high,0,0,wrong result,22.0,3429
+ga032,ga4,claude-sonnet-5-6,xhigh,0,0,wrong result,39.6,6458
+ga032,ga4,gpt-6.3-astra,xhigh,0,0,wrong result,24.1,1043
+local002,E_commerce,claude-opus-5-5,high,1,1,,17.2,1836
+local002,E_commerce,claude-opus-5-5,xhigh,1,1,,24.6,2874
+local002,E_commerce,claude-opus-5-6,high,1,1,,13.2,1571
+local002,E_commerce,claude-opus-5-6,xhigh,1,1,,20.4,2603
+local002,E_commerce,claude-sonnet-5-6,high,0,1,wrong result,19.2,2770
+local002,E_commerce,claude-sonnet-5-6,xhigh,1,1,,21.9,3745
+local002,E_commerce,gpt-6.3-astra,xhigh,1,1,,28.5,1245
+local003,E_commerce,claude-opus-5-5,high,0,,wrong result,26.1,3115
+local003,E_commerce,claude-opus-5-5,xhigh,0,,wrong result,42.2,5284
+local003,E_commerce,claude-opus-5-6,high,0,,wrong result,20.0,2664
+local003,E_commerce,claude-opus-5-6,xhigh,0,,wrong result,23.7,3163
+local003,E_commerce,claude-sonnet-5-6,high,0,,wrong result,19.6,3204
+local003,E_commerce,claude-sonnet-5-6,xhigh,0,,wrong result,28.5,5077
+local003,E_commerce,gpt-6.3-astra,xhigh,0,,wrong result,63.1,3001
+local004,E_commerce,claude-opus-5-5,high,1,1,,10.2,1069
+local004,E_commerce,claude-opus-5-5,xhigh,1,1,,14.4,1737
+local004,E_commerce,claude-opus-5-6,high,1,1,,8.6,960
+local004,E_commerce,claude-opus-5-6,xhigh,1,1,,9.2,1074
+local004,E_commerce,claude-sonnet-5-6,high,1,1,,7.4,899
+local004,E_commerce,claude-sonnet-5-6,xhigh,1,1,,10.7,1537
+local004,E_commerce,gpt-6.3-astra,xhigh,0,0,wrong result,13.0,480
+local028,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,7.1,654
+local028,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,1,,11.8,1170
+local028,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,10.0,1188
+local028,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,10.6,1222
+local028,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,7.4,1021
+local028,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,9.5,1379
+local028,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,11.5,409
+local029,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,9.0,708
+local029,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,1,,17.6,2199
+local029,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,9.9,1188
+local029,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,16.2,1946
+local029,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,11.8,1739
+local029,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,12.7,2039
+local029,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,12.5,409
+local030,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,7.1,521
+local030,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,1,,11.4,1128
+local030,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,7.6,778
+local030,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,9.8,968
+local030,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,8.6,1127
+local030,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,10.5,1327
+local030,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,9.0,258
+local031,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,7.3,692
+local031,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,1,,11.4,1168
+local031,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,10.8,1063
+local031,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,10.5,1068
+local031,Brazilian_E_Commerce,claude-sonnet-5-6,high,0,0,wrong result,6.2,728
+local031,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,10.7,1539
+local031,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,11.9,406
+local032,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,17.8,1416
+local032,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,0,wrong result,22.9,2750
+local032,Brazilian_E_Commerce,claude-opus-5-6,high,0,0,wrong result,12.1,1389
+local032,Brazilian_E_Commerce,claude-opus-5-6,xhigh,0,0,wrong result,12.1,1458
+local032,Brazilian_E_Commerce,claude-sonnet-5-6,high,0,0,wrong result,10.1,1518
+local032,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,0,0,wrong result,14.7,2278
+local032,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,24.5,1066
+local034,Brazilian_E_Commerce,claude-opus-5-5,high,0,0,wrong result,7.6,575
+local034,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,0,wrong result,11.5,1098
+local034,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,10.1,1044
+local034,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,11.6,1209
+local034,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,6.8,828
+local034,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,9.9,1496
+local034,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,18.5,237
+local035,Brazilian_E_Commerce,claude-opus-5-5,high,1,1,,12.4,1280
+local035,Brazilian_E_Commerce,claude-opus-5-5,xhigh,1,1,,16.4,1753
+local035,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,11.5,1246
+local035,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,36.6,3996
+local035,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,11.8,1747
+local035,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,31.6,3524
+local035,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,14.2,551
+local037,Brazilian_E_Commerce,claude-opus-5-5,high,0,0,wrong result,7.8,739
+local037,Brazilian_E_Commerce,claude-opus-5-5,xhigh,0,0,wrong result,13.3,994
+local037,Brazilian_E_Commerce,claude-opus-5-6,high,1,1,,10.2,1083
+local037,Brazilian_E_Commerce,claude-opus-5-6,xhigh,1,1,,11.5,1270
+local037,Brazilian_E_Commerce,claude-sonnet-5-6,high,1,1,,6.9,933
+local037,Brazilian_E_Commerce,claude-sonnet-5-6,xhigh,1,1,,10.0,1496
+local037,Brazilian_E_Commerce,gpt-6.3-astra,xhigh,1,1,,15.0,295
+local286,electronic_sales,claude-opus-5-5,high,0,0,wrong result,22.5,2606
+local286,electronic_sales,claude-opus-5-5,xhigh,1,1,,22.1,2604
+local286,electronic_sales,claude-opus-5-6,high,1,1,,12.6,1620
+local286,electronic_sales,claude-opus-5-6,xhigh,1,1,,17.9,2256
+local286,electronic_sales,claude-sonnet-5-6,high,0,0,wrong result,15.4,2389
+local286,electronic_sales,claude-sonnet-5-6,xhigh,0,0,wrong result,18.9,3296
+local286,electronic_sales,gpt-6.3-astra,xhigh,0,0,wrong result,33.6,1503
