@@ -128,8 +128,20 @@ def report():
     for r in csv.DictReader(open(SCORES)): by[r["model"], r["effort"]].append(r)
     total = lambda x, col: (sum(int(r[col]) for r in x if r[col] != ""), sum(r[col] != "" for r in x)); secs = lambda x: sum(float(r["secs"]) for r in x) / len(x)
     print("| Model | Effort | Correct | Official grader | Avg time |\n|---|---|---|---|---|")
-    for (m, e), x in sorted(by.items(), key=lambda kv: (-total(kv[1], "corrected")[0], secs(kv[1]))):
+    ranked = sorted(by.items(), key=lambda kv: (-total(kv[1], "corrected")[0], secs(kv[1]))); chart([(m, e, *total(x, "corrected")) for (m, e), x in ranked])
+    for (m, e), x in ranked:
         (k, n), (o, t) = total(x, "corrected"), total(x, "official"); print(f"| {m} | {e} | {k}/{n} ({k/n:.0%}) | {o}/{t} | {secs(x):.0f}s |")
+def chart(rows):
+    """Bar chart for the README: one color per model, bars start at zero, full width = every question correct."""
+    style = {"claude-opus-5-6": ("Opus 5.6", "#257de0"), "claude-sonnet-5-6": ("Sonnet 5.6", "#f47230"), "gpt-6.3-astra": ("GPT-6.3-Astra", "#00b894"), "claude-opus-5-5": ("Opus 5.5", "#f2a600")}
+    left, full, top, step, n = 200, 500, 74, 38, rows[0][3]; h = top + step * len(rows) + 14
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="{h}" viewBox="0 0 760 {h}" role="img" aria-label="Questions answered correctly out of {n}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">',
+           f'<rect x=".5" y=".5" width="759" height="{h-1}" rx="8" fill="#ffffff" stroke="#e7e7e7"/>', f'<text x="24" y="38" font-size="18" font-weight="600" fill="#191919">Questions answered correctly, out of {n}</text>']
+    for k, (m, e, good, _) in enumerate(rows):
+        name, color = style.get(m, (m, "#666666")); y, w = top + step * k, full * good / n
+        out += [f'<text x="{left-14}" y="{y+17}" font-size="15" text-anchor="end" fill="#191919">{name} <tspan fill="#666666">{e}</tspan></text>',
+                f'<path d="M{left} {y}h{w-4:.1f}a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-{w-4:.1f}z" fill="{color}"/>', f'<text x="{left+w+10:.1f}" y="{y+17}" font-size="15" font-weight="600" fill="#191919">{good}</text>']
+    (ROOT / "results" / "chart.svg").write_text("\n".join(out + [f'<path d="M{left} {top-8}V{h-14}" stroke="#c2c2c2"/>', "</svg>"]) + "\n")
 if __name__ == "__main__":
     a = sys.argv[1:] or ["help"]
     if a[0] == "gen": gen(int(a[1]) if len(a) > 1 else 4, a[2:])

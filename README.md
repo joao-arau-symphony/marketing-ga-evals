@@ -2,6 +2,8 @@
 
 Which model writes the most correct SQL? 43 web-analytics and ecommerce questions from [Spider 2.0-lite](https://github.com/xlang-ai/Spider2), one attempt each, without running the SQL. No significant difference was found between setups, which doesn't prove they are equal.
 
+![Bar chart: questions answered correctly by each model and effort level](results/chart.svg)
+
 | Model | Effort | Correct | Official grader | Avg time |
 |---|---|---|---|---|
 | claude-opus-5-6 | high | 29/42 (69%) | 28/43 | 12s |
@@ -29,5 +31,5 @@ export BQ_PROJECT=your-project
 
 python bench.py setup    # download questions, answers and databases
 python bench.py gen 8    # ask the models, 8 at a time (delete runs/ first to start over)
-python bench.py score    # run the SQL and print the table
+python bench.py score    # run the SQL, print the table and draw the chart
 ```
