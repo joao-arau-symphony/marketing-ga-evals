@@ -2,7 +2,25 @@
 
 Which model writes the most correct SQL? 43 web-analytics and ecommerce questions from [Spider 2.0-lite](https://github.com/xlang-ai/Spider2), one attempt each, without running the SQL. No significant difference was found between setups, which doesn't prove they are equal.
 
-![Bar chart: questions answered correctly by each model and effort level](results/chart.svg)
+```mermaid
+---
+config:
+  xyChart:
+    width: 800
+    height: 400
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#257de0, #f47230, #00b894, #f2a600"
+---
+xychart-beta horizontal
+    title "Questions answered correctly, out of 42"
+    x-axis ["Opus 5.6 high: 29", "Sonnet 5.6 high: 29", "Sonnet 5.6 xhigh: 29", "Opus 5.6 xhigh: 28", "GPT-6.3-Astra xhigh: 28", "Opus 5.5 xhigh: 27", "Opus 5.5 high: 26"]
+    y-axis 0 --> 42
+    bar [29, -1, -1, 28, -1, -1, -1]
+    bar [-1, 29, 29, -1, -1, -1, -1]
+    bar [-1, -1, -1, -1, 28, -1, -1]
+    bar [-1, -1, -1, -1, -1, 27, 26]
+```
 
 | Model | Effort | Correct | Official grader | Avg time |
 |---|---|---|---|---|
@@ -31,5 +49,5 @@ export BQ_PROJECT=your-project
 
 python bench.py setup    # download questions, answers and databases
 python bench.py gen 8    # ask the models, 8 at a time (delete runs/ first to start over)
-python bench.py score    # run the SQL, print the table and draw the chart
+python bench.py score    # run the SQL, print the chart and table
 ```
