@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" role="img" aria-label="Questions answered correctly out of 42" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect x=".5" y=".5" width="759" height="353" rx="8" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="24" y="38" font-size="18" font-weight="600" fill="#191919">Questions answered correctly, out of 42</text>
+<text x="186" y="91" font-size="15" text-anchor="end" fill="#191919">Opus 5.6 <tspan fill="#666666">high</tspan></text>
+<path d="M200 74h341.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-341.2z" fill="#257de0"/>
+<text x="555.2" y="91" font-size="15" font-weight="600" fill="#191919">29</text>
+<text x="186" y="129" font-size="15" text-anchor="end" fill="#191919">Sonnet 5.6 <tspan fill="#666666">high</tspan></text>
+<path d="M200 112h341.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-341.2z" fill="#f47230"/>
+<text x="555.2" y="129" font-size="15" font-weight="600" fill="#191919">29</text>
+<text x="186" y="167" font-size="15" text-anchor="end" fill="#191919">Sonnet 5.6 <tspan fill="#666666">xhigh</tspan></text>
+<path d="M200 150h341.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-341.2z" fill="#f47230"/>
+<text x="555.2" y="167" font-size="15" font-weight="600" fill="#191919">29</text>
+<text x="186" y="205" font-size="15" text-anchor="end" fill="#191919">Opus 5.6 <tspan fill="#666666">xhigh</tspan></text>
+<path d="M200 188h329.3a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-329.3z" fill="#257de0"/>
+<text x="543.3" y="205" font-size="15" font-weight="600" fill="#191919">28</text>
+<text x="186" y="243" font-size="15" text-anchor="end" fill="#191919">GPT-6.3-Astra <tspan fill="#666666">xhigh</tspan></text>
+<path d="M200 226h329.3a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-329.3z" fill="#00b894"/>
+<text x="543.3" y="243" font-size="15" font-weight="600" fill="#191919">28</text>
+<text x="186" y="281" font-size="15" text-anchor="end" fill="#191919">Opus 5.5 <tspan fill="#666666">xhigh</tspan></text>
+<path d="M200 264h317.4a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-317.4z" fill="#f2a600"/>
+<text x="531.4" y="281" font-size="15" font-weight="600" fill="#191919">27</text>
+<text x="186" y="319" font-size="15" text-anchor="end" fill="#191919">Opus 5.5 <tspan fill="#666666">high</tspan></text>
+<path d="M200 302h305.5a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-305.5z" fill="#f2a600"/>
+<text x="519.5" y="319" font-size="15" font-weight="600" fill="#191919">26</text>
+<path d="M200 66V340" stroke="#c2c2c2"/>
+</svg>
