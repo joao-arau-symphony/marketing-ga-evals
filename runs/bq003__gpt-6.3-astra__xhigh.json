@@ -1,0 +1,8 @@
+{
+ "id": "bq003",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 12.1,
+ "out_tokens": 403,
+ "sql": "WITH sessions AS (\n  SELECT\n    SUBSTR(s.date, 1, 6) AS month,\n    s.fullVisitorId,\n    COALESCE(s.totals.pageviews, 0) AS pageviews,\n    s.totals.transactions AS transactions,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(s.hits) AS h\n      CROSS JOIN UNNEST(h.product) AS p\n      WHERE p.productRevenue IS NOT NULL\n    ) AS has_product_revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  WHERE _TABLE_SUFFIX BETWEEN '20170401' AND '20170731'\n),\nvisitor_monthly_pageviews AS (\n  SELECT\n    month,\n    fullVisitorId,\n    SUM(IF(transactions >= 1 AND has_product_revenue, pageviews, NULL))\n      AS purchase_pageviews,\n    SUM(IF(transactions IS NULL AND NOT has_product_revenue, pageviews, NULL))\n      AS non_purchase_pageviews\n  FROM sessions\n  GROUP BY month, fullVisitorId\n)\nSELECT\n  month,\n  AVG(purchase_pageviews) AS avg_pageviews_per_purchase_visitor,\n  AVG(non_purchase_pageviews) AS avg_pageviews_per_non_purchase_visitor\nFROM visitor_monthly_pageviews\nGROUP BY month\nORDER BY month;"
+}

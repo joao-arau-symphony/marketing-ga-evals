@@ -1,0 +1,8 @@
+{
+ "id": "ga017",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 10.7,
+ "out_tokens": 239,
+ "sql": "SELECT COUNT(DISTINCT e.user_pseudo_id) AS distinct_users\nFROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\nCROSS JOIN UNNEST(e.event_params) AS p\nWHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210131'\n  AND e.event_name = 'page_view'\n  AND p.key = 'page_location'\n  AND p.value.string_value IS NOT NULL\nGROUP BY p.value.string_value\nORDER BY COUNT(*) DESC, p.value.string_value\nLIMIT 1;"
+}

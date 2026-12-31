@@ -1,0 +1,8 @@
+{
+ "id": "local030",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 7.6,
+ "out_tokens": 778,
+ "sql": "WITH city_totals AS (\n    SELECT\n        c.customer_city,\n        SUM(p.payment_value) AS total_payment,\n        COUNT(DISTINCT o.order_id) AS delivered_order_count\n    FROM olist_orders AS o\n    JOIN olist_customers AS c\n        ON c.customer_id = o.customer_id\n    JOIN olist_order_payments AS p\n        ON p.order_id = o.order_id\n    WHERE o.order_status = 'delivered'\n    GROUP BY c.customer_city\n),\nlowest_five AS (\n    SELECT\n        customer_city,\n        total_payment,\n        delivered_order_count\n    FROM city_totals\n    ORDER BY total_payment ASC, customer_city ASC\n    LIMIT 5\n)\nSELECT\n    AVG(total_payment) AS avg_total_payment,\n    AVG(delivered_order_count) AS avg_delivered_order_count\nFROM lowest_five;"
+}

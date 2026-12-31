@@ -1,0 +1,8 @@
+{
+ "id": "local004",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 13.0,
+ "out_tokens": 480,
+ "sql": "WITH order_totals AS (\n    SELECT\n        order_id,\n        SUM(payment_value) AS total_payment\n    FROM order_payments\n    GROUP BY order_id\n)\nSELECT\n    COUNT(*) AS number_of_orders,\n    AVG(COALESCE(ot.total_payment, 0.0)) AS average_payment_per_order,\n    MAX(\n        1.0,\n        (JULIANDAY(DATE(MAX(o.order_purchase_timestamp))) -\n         JULIANDAY(DATE(MIN(o.order_purchase_timestamp)))) / 7.0\n    ) AS customer_lifespan_weeks\nFROM customers AS c\nJOIN orders AS o\n    ON c.customer_id = o.customer_id\nLEFT JOIN order_totals AS ot\n    ON o.order_id = ot.order_id\nGROUP BY c.customer_unique_id\nORDER BY average_payment_per_order DESC, c.customer_unique_id\nLIMIT 3;"
+}

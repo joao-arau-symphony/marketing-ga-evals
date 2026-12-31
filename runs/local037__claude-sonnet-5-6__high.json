@@ -1,0 +1,8 @@
+{
+ "id": "local037",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 6.9,
+ "out_tokens": 933,
+ "sql": "WITH category_payments AS (\n    -- One row per payment per category, so multi-item orders don't inflate counts\n    SELECT DISTINCT\n        p.product_category_name,\n        op.order_id,\n        op.payment_sequential,\n        op.payment_type\n    FROM olist_order_items AS oi\n    JOIN olist_products AS p\n        ON p.product_id = oi.product_id\n    JOIN olist_order_payments AS op\n        ON op.order_id = oi.order_id\n    WHERE p.product_category_name IS NOT NULL\n),\ntype_counts AS (\n    SELECT\n        product_category_name,\n        payment_type,\n        COUNT(*) AS num_payments\n    FROM category_payments\n    GROUP BY product_category_name, payment_type\n),\nranked AS (\n    SELECT\n        product_category_name,\n        payment_type,\n        num_payments,\n        ROW_NUMBER() OVER (\n            PARTITION BY product_category_name\n            ORDER BY num_payments DESC, payment_type\n        ) AS rn\n    FROM type_counts\n)\nSELECT\n    product_category_name,\n    payment_type,\n    num_payments\nFROM ranked\nWHERE rn = 1\nORDER BY num_payments DESC, product_category_name\nLIMIT 3;"
+}

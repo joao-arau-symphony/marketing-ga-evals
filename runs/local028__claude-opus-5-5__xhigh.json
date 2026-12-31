@@ -1,0 +1,8 @@
+{
+ "id": "local028",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 11.8,
+ "out_tokens": 1170,
+ "sql": "WITH months AS (\n    SELECT 1 AS month_no UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL\n    SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL\n    SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL\n    SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12\n),\ndelivered AS (\n    SELECT\n        order_id,\n        CAST(strftime('%m', order_delivered_customer_date) AS INTEGER) AS month_no,\n        strftime('%Y', order_delivered_customer_date) AS yr\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND order_delivered_customer_date IS NOT NULL\n      AND strftime('%Y', order_delivered_customer_date) IN ('2016', '2017', '2018')\n)\nSELECT\n    m.month_no AS month,\n    COUNT(DISTINCT CASE WHEN d.yr = '2016' THEN d.order_id END) AS year_2016,\n    COUNT(DISTINCT CASE WHEN d.yr = '2017' THEN d.order_id END) AS year_2017,\n    COUNT(DISTINCT CASE WHEN d.yr = '2018' THEN d.order_id END) AS year_2018\nFROM months m\nLEFT JOIN delivered d\n    ON d.month_no = m.month_no\nGROUP BY m.month_no\nORDER BY m.month_no;"
+}

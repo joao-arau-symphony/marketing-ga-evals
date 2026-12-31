@@ -1,0 +1,8 @@
+{
+ "id": "ga006",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 10.3,
+ "out_tokens": 1575,
+ "sql": "WITH session_revenue AS (\n  SELECT\n    user_pseudo_id,\n    (\n      SELECT ep.value.int_value\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'ga_session_id'\n    ) AS ga_session_id,\n    SUM(ecommerce.purchase_revenue_in_usd) AS session_revenue_usd\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'\n    AND event_name = 'purchase'\n    AND ecommerce.purchase_revenue_in_usd IS NOT NULL\n  GROUP BY user_pseudo_id, ga_session_id\n)\nSELECT\n  user_pseudo_id,\n  COUNT(*) AS purchase_session_count,\n  AVG(session_revenue_usd) AS avg_purchase_revenue_usd_per_session\nFROM session_revenue\nWHERE ga_session_id IS NOT NULL\nGROUP BY user_pseudo_id\nHAVING COUNT(*) > 1\nORDER BY avg_purchase_revenue_usd_per_session DESC, user_pseudo_id;"
+}

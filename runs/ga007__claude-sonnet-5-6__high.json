@@ -1,0 +1,8 @@
+{
+ "id": "ga007",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 12.7,
+ "out_tokens": 1851,
+ "sql": "WITH page_views AS (\n  SELECT\n    SPLIT(\n      (\n        SELECT ep.value.string_value\n        FROM UNNEST(event_params) AS ep\n        WHERE ep.key = 'page_location'\n        LIMIT 1\n      ),\n      '/'\n    ) AS segments\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE event_name = 'page_view'\n),\nclassified AS (\n  SELECT\n    IFNULL(\n      ARRAY_LENGTH(segments) >= 5\n      -- The last segment contains '+'\n      AND STRPOS(segments[SAFE_OFFSET(ARRAY_LENGTH(segments) - 1)], '+') > 0\n      -- The 4th or 5th segment contains a category name (case-insensitive)\n      AND (\n        REGEXP_CONTAINS(\n          segments[SAFE_OFFSET(3)],\n          r'(?i)accessories|apparel|brands|campus\\+collection|drinkware|electronics|google\\+redesign|lifestyle|nest|new\\+2015\\+logo|notebooks\\+journals|office|shop\\+by\\+brand|small\\+goods|stationery|wearables'\n        )\n        OR REGEXP_CONTAINS(\n          segments[SAFE_OFFSET(4)],\n          r'(?i)accessories|apparel|brands|campus\\+collection|drinkware|electronics|google\\+redesign|lifestyle|nest|new\\+2015\\+logo|notebooks\\+journals|office|shop\\+by\\+brand|small\\+goods|stationery|wearables'\n        )\n      ),\n      FALSE\n    ) AS is_pdp\n  FROM page_views\n)\nSELECT\n  SAFE_DIVIDE(COUNTIF(is_pdp), COUNT(*)) * 100 AS pdp_page_view_percentage\nFROM classified;"
+}

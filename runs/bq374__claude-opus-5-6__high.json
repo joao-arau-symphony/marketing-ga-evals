@@ -1,0 +1,8 @@
+{
+ "id": "bq374",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 13.6,
+ "out_tokens": 1522,
+ "sql": "WITH first_visits AS (\n  -- One row per new user: their initial visit within the period\n  SELECT\n    fullVisitorId,\n    visitId AS first_visit_id,\n    visitStartTime AS first_visit_start,\n    IFNULL(totals.timeOnSite, 0) AS first_time_on_site\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170430'\n    AND totals.newVisits = 1\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY fullVisitorId\n    ORDER BY visitStartTime, visitId, date\n  ) = 1\n),\npurchases AS (\n  -- All sessions with a transaction, at any time in the dataset\n  SELECT\n    fullVisitorId,\n    visitId,\n    visitStartTime\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n    AND totals.transactions > 0\n),\nqualified_users AS (\n  SELECT DISTINCT\n    f.fullVisitorId\n  FROM first_visits AS f\n  INNER JOIN purchases AS p\n    ON p.fullVisitorId = f.fullVisitorId\n   AND p.visitStartTime > f.first_visit_start\n   AND p.visitId != f.first_visit_id\n  WHERE f.first_time_on_site > 300\n)\nSELECT\n  SAFE_DIVIDE(COUNT(q.fullVisitorId), COUNT(*)) * 100 AS percentage_of_new_users\nFROM first_visits AS f\nLEFT JOIN qualified_users AS q\n  ON q.fullVisitorId = f.fullVisitorId"
+}

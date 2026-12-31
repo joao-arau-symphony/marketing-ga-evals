@@ -1,0 +1,8 @@
+{
+ "id": "ga031",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 13.6,
+ "out_tokens": 500,
+ "sql": "WITH page_views AS (\n  SELECT\n    user_pseudo_id,\n    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS session_id,\n    (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'page_title') AS page_title,\n    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'entrances') AS entrances\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE event_name = 'page_view'\n),\nsessions AS (\n  SELECT\n    user_pseudo_id,\n    session_id,\n    COUNTIF(page_title = 'Home' AND entrances = 1) > 0 AS landed_on_home,\n    COUNTIF(page_title = 'Checkout Confirmation') > 0 AS reached_confirmation\n  FROM page_views\n  WHERE user_pseudo_id IS NOT NULL\n    AND session_id IS NOT NULL\n  GROUP BY user_pseudo_id, session_id\n)\nSELECT\n  100.0 * SAFE_DIVIDE(\n    COUNTIF(landed_on_home AND reached_confirmation),\n    COUNTIF(landed_on_home)\n  ) AS conversion_rate_percentage\nFROM sessions;"
+}

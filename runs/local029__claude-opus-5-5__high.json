@@ -1,0 +1,8 @@
+{
+ "id": "local029",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 9.0,
+ "out_tokens": 708,
+ "sql": "WITH delivered AS (\n    SELECT o.order_id, c.customer_unique_id, c.customer_city, c.customer_state\n    FROM olist_orders o\n    JOIN olist_customers c ON c.customer_id = o.customer_id\n    WHERE o.order_status = 'delivered'\n),\norder_counts AS (\n    SELECT customer_unique_id,\n           COUNT(DISTINCT order_id) AS delivered_orders,\n           MAX(customer_city) AS customer_city,\n           MAX(customer_state) AS customer_state\n    FROM delivered\n    GROUP BY customer_unique_id\n),\navg_pay AS (\n    SELECT d.customer_unique_id,\n           AVG(p.payment_value) AS avg_payment_value\n    FROM delivered d\n    JOIN olist_order_payments p ON p.order_id = d.order_id\n    GROUP BY d.customer_unique_id\n)\nSELECT oc.customer_unique_id,\n       oc.delivered_orders,\n       ap.avg_payment_value,\n       oc.customer_city,\n       oc.customer_state\nFROM order_counts oc\nLEFT JOIN avg_pay ap ON ap.customer_unique_id = oc.customer_unique_id\nORDER BY oc.delivered_orders DESC\nLIMIT 3;"
+}

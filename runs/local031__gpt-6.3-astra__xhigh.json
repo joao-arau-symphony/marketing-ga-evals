@@ -1,0 +1,8 @@
+{
+ "id": "local031",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 11.9,
+ "out_tokens": 406,
+ "sql": "WITH monthly_orders AS (\n    SELECT\n        strftime('%Y', order_delivered_customer_date) AS delivery_year,\n        strftime('%m', order_delivered_customer_date) AS delivery_month,\n        COUNT(*) AS monthly_volume\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND strftime('%Y', order_delivered_customer_date) IN ('2016', '2017', '2018')\n    GROUP BY delivery_year, delivery_month\n)\nSELECT MAX(monthly_volume) AS highest_monthly_delivered_orders_volume\nFROM monthly_orders\nGROUP BY delivery_year\nORDER BY SUM(monthly_volume) ASC\nLIMIT 1;"
+}

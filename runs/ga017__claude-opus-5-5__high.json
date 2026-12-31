@@ -1,0 +1,8 @@
+{
+ "id": "ga017",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 8.5,
+ "out_tokens": 811,
+ "sql": "WITH page_views AS (\n  SELECT\n    user_pseudo_id,\n    (SELECT ep.value.string_value\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'page_location') AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210131'\n    AND event_name = 'page_view'\n),\ntop_page AS (\n  SELECT\n    page_location,\n    COUNT(*) AS view_count\n  FROM page_views\n  WHERE page_location IS NOT NULL\n  GROUP BY page_location\n  ORDER BY view_count DESC\n  LIMIT 1\n)\nSELECT\n  t.page_location,\n  t.view_count,\n  COUNT(DISTINCT pv.user_pseudo_id) AS distinct_users\nFROM page_views AS pv\nJOIN top_page AS t\n  ON pv.page_location = t.page_location\nGROUP BY t.page_location, t.view_count"
+}

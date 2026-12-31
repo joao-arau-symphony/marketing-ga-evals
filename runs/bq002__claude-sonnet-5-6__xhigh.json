@@ -1,0 +1,8 @@
+{
+ "id": "bq002",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 25.3,
+ "out_tokens": 4059,
+ "sql": "WITH product_revenue AS (\n  SELECT\n    s.trafficSource.source AS source,\n    PARSE_DATE('%Y%m%d', s.date) AS session_date,\n    p.productRevenue AS revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20170630'\n    AND p.productRevenue IS NOT NULL\n),\n\ntop_source AS (\n  SELECT\n    source,\n    SUM(revenue) AS total_revenue\n  FROM product_revenue\n  GROUP BY source\n  ORDER BY total_revenue DESC\n  LIMIT 1\n),\n\nperiod_revenue AS (\n  SELECT\n    g.period_type,\n    g.period_start,\n    SUM(r.revenue) AS revenue\n  FROM product_revenue AS r\n  JOIN top_source AS t\n    ON r.source = t.source\n  CROSS JOIN UNNEST([\n    STRUCT('day' AS period_type, r.session_date AS period_start),\n    STRUCT('week' AS period_type, DATE_TRUNC(r.session_date, WEEK) AS period_start),\n    STRUCT('month' AS period_type, DATE_TRUNC(r.session_date, MONTH) AS period_start)\n  ]) AS g\n  GROUP BY g.period_type, g.period_start\n)\n\nSELECT\n  t.source AS traffic_source,\n  t.total_revenue / 1000000 AS total_product_revenue,\n  MAX(IF(pr.period_type = 'day', pr.revenue, NULL)) / 1000000 AS max_daily_product_revenue,\n  MAX(IF(pr.period_type = 'week', pr.revenue, NULL)) / 1000000 AS max_weekly_product_revenue,\n  MAX(IF(pr.period_type = 'month', pr.revenue, NULL)) / 1000000 AS max_monthly_product_revenue\nFROM period_revenue AS pr\nCROSS JOIN top_source AS t\nGROUP BY t.source, t.total_revenue;"
+}

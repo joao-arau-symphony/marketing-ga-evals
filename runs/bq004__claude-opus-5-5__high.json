@@ -1,0 +1,8 @@
+{
+ "id": "bq004",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 10.9,
+ "out_tokens": 1087,
+ "sql": "WITH july_products AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity,\n    p.productRevenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n       UNNEST(s.hits) AS h,\n       UNNEST(h.product) AS p\n  WHERE s._TABLE_SUFFIX BETWEEN '20170701' AND '20170731'\n),\nyoutube_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM july_products\n  WHERE product_name LIKE '%YouTube%'\n    AND productRevenue IS NOT NULL\n)\nSELECT\n  jp.product_name,\n  SUM(jp.productQuantity) AS total_quantity\nFROM july_products AS jp\nJOIN youtube_buyers AS yb\n  ON jp.fullVisitorId = yb.fullVisitorId\nWHERE jp.productRevenue IS NOT NULL\n  AND jp.product_name NOT LIKE '%YouTube%'\nGROUP BY jp.product_name\nORDER BY total_quantity DESC\nLIMIT 1"
+}

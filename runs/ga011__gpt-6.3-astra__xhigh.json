@@ -1,0 +1,8 @@
+{
+ "id": "ga011",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 24.4,
+ "out_tokens": 1051,
+ "sql": "WITH page_views AS (\n  SELECT\n    REGEXP_EXTRACT(\n      ep.value.string_value,\n      r'(?i)^(?:https?:)?//[^/?#]+([^?#]*)'\n    ) AS raw_path\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN UNNEST(e.event_params) AS ep\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND e.event_name = 'page_view'\n    AND ep.key = 'page_location'\n    AND LOWER(NET.HOST(ep.value.string_value)) = 'shop.googlemerchandisestore.com'\n),\ncleaned_pages AS (\n  SELECT\n    CONCAT('/', REGEXP_REPLACE(TRIM(raw_path, '/'), r'/+', '/')) AS page_path\n  FROM page_views\n  WHERE raw_path IS NOT NULL\n)\nSELECT\n  page_path,\n  COUNT(*) AS total_page_views\nFROM cleaned_pages\nGROUP BY page_path\nQUALIFY DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) = 2;"
+}

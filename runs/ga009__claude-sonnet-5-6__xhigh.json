@@ -1,0 +1,8 @@
+{
+ "id": "ga009",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 14.5,
+ "out_tokens": 2200,
+ "sql": "WITH engaged_sessions AS (\n  -- One row per engaged session (user_pseudo_id + ga_session_id)\n  SELECT DISTINCT\n    user_pseudo_id,\n    (\n      SELECT value.int_value\n      FROM UNNEST(event_params)\n      WHERE key = 'ga_session_id'\n    ) AS ga_session_id\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND EXISTS (\n      SELECT 1\n      FROM UNNEST(event_params)\n      WHERE key = 'session_engaged'\n        AND value.string_value = '1'\n    )\n),\nsessions_per_user AS (\n  SELECT\n    user_pseudo_id,\n    COUNT(*) AS engaged_session_count\n  FROM engaged_sessions\n  WHERE ga_session_id IS NOT NULL\n  GROUP BY user_pseudo_id\n)\nSELECT\n  AVG(engaged_session_count) AS avg_engaged_sessions_per_user\nFROM sessions_per_user;"
+}

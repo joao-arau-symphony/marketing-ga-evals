@@ -1,0 +1,8 @@
+{
+ "id": "ga001",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 8.1,
+ "out_tokens": 1125,
+ "sql": "WITH december_purchases AS (\n  SELECT\n    e.user_pseudo_id,\n    item.item_name,\n    item.quantity\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_202012*` AS e,\n    UNNEST(e.items) AS item\n  WHERE e.event_name = 'purchase'\n),\ntee_buyers AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM december_purchases\n  WHERE item_name = 'Google Navy Speckled Tee'\n)\nSELECT\n  p.item_name,\n  SUM(p.quantity) AS total_quantity\nFROM december_purchases AS p\nINNER JOIN tee_buyers AS b\n  ON p.user_pseudo_id = b.user_pseudo_id\nWHERE p.item_name != 'Google Navy Speckled Tee'\nGROUP BY p.item_name\nORDER BY total_quantity DESC\nLIMIT 1;"
+}

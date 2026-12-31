@@ -1,0 +1,8 @@
+{
+ "id": "ga011",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 17.3,
+ "out_tokens": 2863,
+ "sql": "WITH page_views AS (\n  SELECT\n    (\n      SELECT ep.value.string_value\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_location'\n    ) AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND event_name = 'page_view'\n),\n\nparsed AS (\n  SELECT\n    LOWER(REGEXP_EXTRACT(page_location, r'^(?:[a-zA-Z]+:/+)?([^/?#]+)')) AS hostname,\n    -- Everything after the host, excluding the query string and fragment\n    REGEXP_EXTRACT(page_location, r'^(?:[a-zA-Z]+:/+)?[^/?#]+([^?#]*)') AS raw_path\n  FROM page_views\n),\n\ncleaned AS (\n  SELECT\n    -- Collapse repeated slashes, drop trailing ones and keep one leading slash\n    CONCAT('/', TRIM(REGEXP_REPLACE(raw_path, r'/{2,}', '/'), '/')) AS page_path\n  FROM parsed\n  WHERE hostname = 'shop.googlemerchandisestore.com'\n),\n\nranked AS (\n  SELECT\n    page_path,\n    COUNT(*) AS total_page_views,\n    DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS view_rank\n  FROM cleaned\n  GROUP BY page_path\n)\n\nSELECT\n  page_path,\n  total_page_views\nFROM ranked\nWHERE view_rank = 2;"
+}

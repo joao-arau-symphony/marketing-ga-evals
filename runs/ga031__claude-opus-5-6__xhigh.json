@@ -1,0 +1,8 @@
+{
+ "id": "ga031",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 11.4,
+ "out_tokens": 1160,
+ "sql": "WITH page_views AS (\n  SELECT\n    user_pseudo_id,\n    (SELECT ep.value.int_value\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'ga_session_id'\n     LIMIT 1) AS session_id,\n    (SELECT ep.value.string_value\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'page_title'\n     LIMIT 1) AS page_title\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE event_name = 'page_view'\n),\nsessions AS (\n  SELECT\n    user_pseudo_id,\n    session_id,\n    COUNTIF(page_title = 'Home') > 0 AS visited_home,\n    COUNTIF(page_title = 'Checkout Confirmation') > 0 AS visited_confirmation\n  FROM page_views\n  WHERE session_id IS NOT NULL\n  GROUP BY user_pseudo_id, session_id\n)\nSELECT\n  SAFE_DIVIDE(\n    COUNTIF(visited_home AND visited_confirmation),\n    COUNTIF(visited_home)\n  ) * 100 AS conversion_rate_percentage\nFROM sessions"
+}

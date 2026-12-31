@@ -1,0 +1,8 @@
+{
+ "id": "bq011",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 17.4,
+ "out_tokens": 2089,
+ "sql": "WITH engaged_events AS (\n  SELECT\n    e.user_pseudo_id,\n    e.event_timestamp\n  FROM\n    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  WHERE\n    -- One extra day on each side covers any timezone offset between table date and UTC timestamp\n    e._TABLE_SUFFIX BETWEEN '20201231' AND '20210108'\n    -- 7-day window: 2021-01-01 00:00:00 through 2021-01-07 23:59:59 (UTC)\n    AND e.event_timestamp >= UNIX_MICROS(TIMESTAMP '2021-01-01 00:00:00+00')\n    AND e.event_timestamp < UNIX_MICROS(TIMESTAMP '2021-01-08 00:00:00+00')\n    AND EXISTS (\n      SELECT 1\n      FROM UNNEST(e.event_params) AS ep\n      WHERE ep.key = 'engagement_time_msec'\n        AND ep.value.int_value > 0\n    )\n),\nlast_engagement AS (\n  SELECT\n    user_pseudo_id,\n    MAX(event_timestamp) AS last_engaged_timestamp\n  FROM\n    engaged_events\n  WHERE\n    user_pseudo_id IS NOT NULL\n  GROUP BY\n    user_pseudo_id\n)\nSELECT\n  COUNT(*) AS inactive_users_count\nFROM\n  last_engagement\nWHERE\n  -- No positive engagement in the 2-day window: 2021-01-06 00:00:00 through 2021-01-07 23:59:59 (UTC)\n  last_engaged_timestamp < UNIX_MICROS(TIMESTAMP '2021-01-06 00:00:00+00')"
+}

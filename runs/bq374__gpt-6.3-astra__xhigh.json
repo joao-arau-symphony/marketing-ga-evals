@@ -1,0 +1,8 @@
+{
+ "id": "bq374",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 31.5,
+ "out_tokens": 1388,
+ "sql": "WITH new_users AS (\n  SELECT\n    fullVisitorId,\n    visitStartTime AS first_visit_start,\n    totals.timeOnSite AS first_visit_seconds\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170430'\n    AND totals.newVisits = 1\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY fullVisitorId ORDER BY visitStartTime\n  ) = 1\n),\nreturn_purchases AS (\n  SELECT\n    fullVisitorId,\n    MAX(visitStartTime) AS last_purchase_start\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n    AND visitNumber > 1\n    AND totals.transactions > 0\n  GROUP BY fullVisitorId\n)\nSELECT\n  100.0 * SAFE_DIVIDE(\n    COUNTIF(\n      n.first_visit_seconds > 300\n      AND p.last_purchase_start > n.first_visit_start\n    ),\n    COUNT(*)\n  ) AS percentage_of_new_users\nFROM new_users AS n\nLEFT JOIN return_purchases AS p\n  ON n.fullVisitorId = p.fullVisitorId;"
+}

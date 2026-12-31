@@ -1,0 +1,8 @@
+{
+ "id": "bq010",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 9.0,
+ "out_tokens": 763,
+ "sql": "WITH july_purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE s._TABLE_SUFFIX BETWEEN '20170701' AND '20170731'\n    AND h.eCommerceAction.action_type = '6'\n    AND p.productRevenue IS NOT NULL\n),\nhenley_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM july_purchases\n  WHERE product_name = 'Youtube Men\u2019s Vintage Henley'\n)\nSELECT\n  jp.product_name,\n  SUM(jp.quantity) AS total_quantity\nFROM july_purchases AS jp\nJOIN henley_buyers AS hb\n  ON jp.fullVisitorId = hb.fullVisitorId\nWHERE jp.product_name != 'Youtube Men\u2019s Vintage Henley'\nGROUP BY jp.product_name\nORDER BY total_quantity DESC\nLIMIT 1"
+}

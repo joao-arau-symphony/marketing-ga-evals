@@ -1,0 +1,8 @@
+{
+ "id": "bq008",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 18.1,
+ "out_tokens": 2835,
+ "sql": "WITH page_hits AS (\n  SELECT\n    s.fullVisitorId,\n    s.visitId,\n    s.date AS session_date,\n    h.hitNumber AS hit_number,\n    h.time AS hit_time_ms,\n    h.page.pagePath AS page_path\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_201701*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  WHERE s.trafficSource.campaign LIKE '%Data Share%'\n    AND h.type = 'PAGE'\n),\n\n-- Collapse consecutive views of the same page (e.g. reloads), so \"next\" means a different page\npage_changes AS (\n  SELECT *\n  FROM page_hits\n  WHERE TRUE\n  QUALIFY IFNULL(\n    page_path != LAG(page_path) OVER (\n      PARTITION BY fullVisitorId, visitId, session_date\n      ORDER BY hit_number\n    ),\n    TRUE\n  )\n),\n\ntransitions AS (\n  SELECT\n    page_path,\n    LEAD(page_path) OVER session_window AS next_page,\n    (LEAD(hit_time_ms) OVER session_window - hit_time_ms) / 1000 AS seconds_on_page\n  FROM page_changes\n  WINDOW session_window AS (\n    PARTITION BY fullVisitorId, visitId, session_date\n    ORDER BY hit_number\n  )\n)\n\nSELECT\n  next_page AS most_common_next_page,\n  COUNT(*) AS transition_count,\n  -- Maximum across all moves from '/home', not only those to the top next page\n  MAX(MAX(seconds_on_page)) OVER () AS max_seconds_on_home\nFROM transitions\nWHERE page_path LIKE '/home%'\n  AND next_page IS NOT NULL\nGROUP BY next_page\nORDER BY transition_count DESC, most_common_next_page\nLIMIT 1;"
+}

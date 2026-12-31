@@ -1,0 +1,8 @@
+{
+ "id": "ga008",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 7.8,
+ "out_tokens": 847,
+ "sql": "WITH november_events AS (\n  SELECT\n    PARSE_DATE('%Y%m%d', event_date) AS event_date,\n    user_pseudo_id,\n    event_name\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_202011*`\n),\n\npurchasers AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM november_events\n  WHERE event_name = 'purchase'\n),\n\ndaily_user_page_views AS (\n  SELECT\n    e.event_date,\n    e.user_pseudo_id,\n    COUNT(*) AS page_views\n  FROM november_events AS e\n  INNER JOIN purchasers AS p\n    ON e.user_pseudo_id = p.user_pseudo_id\n  WHERE e.event_name = 'page_view'\n  GROUP BY e.event_date, e.user_pseudo_id\n)\n\nSELECT\n  event_date,\n  SUM(page_views) AS total_page_views,\n  AVG(page_views) AS avg_page_views_per_user\nFROM daily_user_page_views\nGROUP BY event_date\nORDER BY event_date;"
+}

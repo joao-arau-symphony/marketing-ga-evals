@@ -1,0 +1,8 @@
+{
+ "id": "bq011",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 31.7,
+ "out_tokens": 1422,
+ "sql": "WITH reporting_period AS (\n  SELECT TIMESTAMP '2021-01-07 23:59:59 UTC' AS end_time\n),\nengaged_users AS (\n  SELECT e.user_pseudo_id\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN reporting_period AS r\n  WHERE _TABLE_SUFFIX BETWEEN '20201231' AND '20210108'\n    AND e.user_pseudo_id IS NOT NULL\n    AND e.event_timestamp > UNIX_MICROS(TIMESTAMP_SUB(r.end_time, INTERVAL 7 DAY))\n    AND e.event_timestamp <= UNIX_MICROS(r.end_time)\n    AND EXISTS (\n      SELECT 1\n      FROM UNNEST(e.event_params) AS ep\n      WHERE ep.key = 'engagement_time_msec'\n        AND ep.value.int_value > 0\n    )\n  GROUP BY e.user_pseudo_id\n  HAVING COUNTIF(\n    e.event_timestamp > UNIX_MICROS(TIMESTAMP_SUB(r.end_time, INTERVAL 2 DAY))\n  ) = 0\n)\nSELECT COUNT(*) AS distinct_pseudo_users\nFROM engaged_users;"
+}

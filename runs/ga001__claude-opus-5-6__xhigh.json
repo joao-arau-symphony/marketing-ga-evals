@@ -1,0 +1,8 @@
+{
+ "id": "ga001",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 9.7,
+ "out_tokens": 1033,
+ "sql": "WITH purchase_items AS (\n  SELECT\n    e.user_pseudo_id,\n    item.item_name AS item_name,\n    item.quantity AS quantity\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e,\n    UNNEST(e.items) AS item\n  WHERE e._TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND e.event_name = 'purchase'\n),\ntee_buyers AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM purchase_items\n  WHERE item_name = 'Google Navy Speckled Tee'\n    AND user_pseudo_id IS NOT NULL\n)\nSELECT\n  p.item_name,\n  SUM(p.quantity) AS total_quantity\nFROM purchase_items AS p\nINNER JOIN tee_buyers AS b\n  ON p.user_pseudo_id = b.user_pseudo_id\nWHERE p.item_name != 'Google Navy Speckled Tee'\nGROUP BY p.item_name\nORDER BY total_quantity DESC\nLIMIT 1"
+}

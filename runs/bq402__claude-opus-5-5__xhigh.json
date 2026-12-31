@@ -1,0 +1,8 @@
+{
+ "id": "bq402",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 9.2,
+ "out_tokens": 934,
+ "sql": "WITH visitor_stats AS (\n  SELECT\n    fullVisitorId,\n    -- SUM of only NULLs is NULL, so this is NULL for visitors with no transactions\n    SUM(totals.transactions) AS visitor_transactions\n  FROM `data-to-insights.ecommerce.web_analytics`\n  WHERE fullVisitorId IS NOT NULL\n  GROUP BY fullVisitorId\n)\nSELECT\n  COUNT(*) AS unique_visitors,\n  COUNTIF(visitor_transactions IS NOT NULL) AS unique_purchasers,\n  SAFE_DIVIDE(COUNTIF(visitor_transactions IS NOT NULL), COUNT(*)) AS conversion_rate,\n  -- AVG ignores NULLs, so only purchasers are averaged\n  AVG(visitor_transactions) AS avg_transactions_per_purchaser\nFROM visitor_stats"
+}

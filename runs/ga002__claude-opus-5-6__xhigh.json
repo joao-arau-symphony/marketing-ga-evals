@@ -1,0 +1,8 @@
+{
+ "id": "ga002",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 11.8,
+ "out_tokens": 1468,
+ "sql": "WITH purchases AS (\n  SELECT\n    SUBSTR(e.event_date, 1, 6) AS purchase_month,\n    e.user_pseudo_id,\n    item.item_name,\n    item.quantity\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN UNNEST(e.items) AS item\n  WHERE e._TABLE_SUFFIX BETWEEN '20201101' AND '20210131'\n    AND e.event_name = 'purchase'\n),\ntee_buyers AS (\n  SELECT DISTINCT\n    purchase_month,\n    user_pseudo_id\n  FROM purchases\n  WHERE item_name = 'Google Red Speckled Tee'\n),\nother_products AS (\n  SELECT\n    p.purchase_month,\n    p.item_name,\n    SUM(p.quantity) AS total_quantity\n  FROM purchases AS p\n  INNER JOIN tee_buyers AS b\n    ON p.purchase_month = b.purchase_month\n    AND p.user_pseudo_id = b.user_pseudo_id\n  WHERE p.item_name != 'Google Red Speckled Tee'\n  GROUP BY\n    p.purchase_month,\n    p.item_name\n),\nranked AS (\n  SELECT\n    purchase_month,\n    item_name,\n    total_quantity,\n    RANK() OVER (\n      PARTITION BY purchase_month\n      ORDER BY total_quantity DESC\n    ) AS quantity_rank\n  FROM other_products\n)\nSELECT\n  purchase_month,\n  item_name,\n  total_quantity\nFROM ranked\nWHERE quantity_rank = 1\nORDER BY\n  purchase_month,\n  item_name"
+}

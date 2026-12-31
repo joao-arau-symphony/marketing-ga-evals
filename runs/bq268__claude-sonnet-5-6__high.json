@@ -1,0 +1,8 @@
+{
+ "id": "bq268",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 11.8,
+ "out_tokens": 1644,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    PARSE_DATE('%Y%m%d', date) AS visit_date,\n    visitStartTime,\n    device.deviceCategory AS device_category,\n    IFNULL(totals.transactions, 0) > 0 AS has_transaction\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nusers AS (\n  SELECT\n    fullVisitorId,\n    MIN(visit_date) AS first_visit_date,\n    -- Earliest transaction session if one exists, otherwise the latest visit\n    ARRAY_AGG(\n      STRUCT(visit_date, device_category)\n      ORDER BY\n        has_transaction DESC,\n        IF(has_transaction, visitStartTime, -visitStartTime)\n      LIMIT 1\n    )[OFFSET(0)] AS last_event\n  FROM sessions\n  GROUP BY fullVisitorId\n)\nSELECT\n  MAX(DATE_DIFF(last_event.visit_date, first_visit_date, DAY)) AS longest_days_to_last_event\nFROM users\nWHERE LOWER(last_event.device_category) = 'mobile';"
+}

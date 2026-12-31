@@ -1,0 +1,8 @@
+{
+ "id": "bq275",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 20.2,
+ "out_tokens": 2367,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitId,\n    visitStartTime,\n    PARSE_DATE('%Y%m%d', date) AS session_date,\n    device.deviceCategory AS device_category,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(hits) AS h\n      WHERE h.transaction.transactionId IS NOT NULL\n    ) AS has_transaction\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nfirst_visit AS (\n  SELECT\n    fullVisitorId,\n    MIN(session_date) AS first_visit_date\n  FROM sessions\n  GROUP BY fullVisitorId\n),\nfirst_transaction AS (\n  SELECT\n    fullVisitorId,\n    ARRAY_AGG(\n      STRUCT(session_date AS txn_date, device_category)\n      ORDER BY visitStartTime, visitId\n      LIMIT 1\n    )[OFFSET(0)] AS ft\n  FROM sessions\n  WHERE has_transaction\n  GROUP BY fullVisitorId\n)\nSELECT\n  t.fullVisitorId\nFROM first_transaction AS t\nJOIN first_visit AS v\n  ON t.fullVisitorId = v.fullVisitorId\nWHERE t.ft.device_category = 'mobile'\n  AND t.ft.txn_date > v.first_visit_date\nORDER BY t.fullVisitorId"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "bq011",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 10.9,
+ "out_tokens": 1613,
+ "sql": "WITH engaged_events AS (\n  SELECT\n    user_pseudo_id,\n    TIMESTAMP_MICROS(event_timestamp) AS event_ts\n  FROM\n    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE\n    -- One extra day on each side, because table dates follow the property time zone, not UTC\n    _TABLE_SUFFIX BETWEEN '20201231' AND '20210108'\n    -- 7-day window: 2021-01-01 00:00:00 to 2021-01-07 23:59:59 UTC\n    AND event_timestamp >= UNIX_MICROS(TIMESTAMP '2021-01-01 00:00:00+00')\n    AND event_timestamp < UNIX_MICROS(TIMESTAMP '2021-01-08 00:00:00+00')\n    AND EXISTS (\n      SELECT 1\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'engagement_time_msec'\n        AND ep.value.int_value > 0\n    )\n),\ninactive_users AS (\n  SELECT\n    user_pseudo_id\n  FROM\n    engaged_events\n  GROUP BY\n    user_pseudo_id\n  -- No engagement in the 2-day window: 2021-01-06 00:00:00 to 2021-01-07 23:59:59 UTC\n  HAVING\n    COUNTIF(event_ts >= TIMESTAMP '2021-01-06 00:00:00+00') = 0\n)\nSELECT\n  COUNT(DISTINCT user_pseudo_id) AS user_count\nFROM\n  inactive_users;"
+}

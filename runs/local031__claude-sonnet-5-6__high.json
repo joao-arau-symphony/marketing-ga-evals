@@ -1,0 +1,8 @@
+{
+ "id": "local031",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 6.2,
+ "out_tokens": 728,
+ "sql": "WITH monthly AS (\n    SELECT\n        strftime('%Y', order_purchase_timestamp) AS order_year,\n        strftime('%m', order_purchase_timestamp) AS order_month,\n        COUNT(*) AS delivered_orders\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND strftime('%Y', order_purchase_timestamp) IN ('2016', '2017', '2018')\n    GROUP BY order_year, order_month\n),\nlowest_year AS (\n    SELECT order_year\n    FROM monthly\n    GROUP BY order_year\n    ORDER BY SUM(delivered_orders) ASC\n    LIMIT 1\n)\nSELECT MAX(m.delivered_orders) AS highest_monthly_delivered_orders\nFROM monthly AS m\nJOIN lowest_year AS y\n  ON m.order_year = y.order_year;"
+}

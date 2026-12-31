@@ -1,0 +1,8 @@
+{
+ "id": "bq002",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 11.5,
+ "out_tokens": 1337,
+ "sql": "WITH product_revenue AS (\n  SELECT\n    trafficSource.source AS traffic_source,\n    PARSE_DATE('%Y%m%d', date) AS session_date,\n    product.productRevenue AS product_revenue\n  FROM\n    `bigquery-public-data.google_analytics_sample.ga_sessions_*`,\n    UNNEST(hits) AS hit,\n    UNNEST(hit.product) AS product\n  WHERE\n    _TABLE_SUFFIX BETWEEN '20170101' AND '20170630'\n    AND product.productRevenue IS NOT NULL\n),\ntop_source AS (\n  SELECT\n    traffic_source,\n    SUM(product_revenue) AS total_revenue\n  FROM product_revenue\n  GROUP BY traffic_source\n  ORDER BY total_revenue DESC\n  LIMIT 1\n),\ndaily AS (\n  SELECT\n    p.traffic_source,\n    p.session_date,\n    SUM(p.product_revenue) AS revenue\n  FROM product_revenue AS p\n  INNER JOIN top_source AS t\n    ON p.traffic_source = t.traffic_source\n  GROUP BY p.traffic_source, p.session_date\n),\nweekly AS (\n  SELECT\n    DATE_TRUNC(session_date, ISOWEEK) AS week_start,\n    SUM(revenue) AS revenue\n  FROM daily\n  GROUP BY week_start\n),\nmonthly AS (\n  SELECT\n    DATE_TRUNC(session_date, MONTH) AS month_start,\n    SUM(revenue) AS revenue\n  FROM daily\n  GROUP BY month_start\n)\nSELECT\n  t.traffic_source,\n  ROUND(t.total_revenue / 1000000, 2) AS total_product_revenue_millions,\n  ROUND((SELECT MAX(revenue) FROM daily) / 1000000, 2) AS max_daily_product_revenue_millions,\n  ROUND((SELECT MAX(revenue) FROM weekly) / 1000000, 2) AS max_weekly_product_revenue_millions,\n  ROUND((SELECT MAX(revenue) FROM monthly) / 1000000, 2) AS max_monthly_product_revenue_millions\nFROM top_source AS t;"
+}

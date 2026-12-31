@@ -1,0 +1,8 @@
+{
+ "id": "bq269",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 7.3,
+ "out_tokens": 857,
+ "sql": "WITH visitor_month AS (\n  SELECT\n    FORMAT_DATE('%Y%m', PARSE_DATE('%Y%m%d', date)) AS month,\n    fullVisitorId,\n    IF(totals.transactions >= 1, 'purchase', 'non_purchase') AS session_type,  -- NULL transactions count as non_purchase\n    SUM(totals.pageviews) AS total_pageviews\n  FROM\n    `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE\n    _TABLE_SUFFIX BETWEEN '20170601' AND '20170731'\n    AND totals.pageviews IS NOT NULL\n  GROUP BY\n    month,\n    fullVisitorId,\n    session_type\n)\nSELECT\n  month,\n  AVG(IF(session_type = 'purchase', total_pageviews, NULL)) AS avg_pageviews_purchase,\n  AVG(IF(session_type = 'non_purchase', total_pageviews, NULL)) AS avg_pageviews_non_purchase\nFROM\n  visitor_month\nGROUP BY\n  month\nORDER BY\n  month;"
+}

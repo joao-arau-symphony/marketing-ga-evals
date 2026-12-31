@@ -1,0 +1,8 @@
+{
+ "id": "bq008",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 9.9,
+ "out_tokens": 299,
+ "sql": "WITH page_transitions AS (\n  SELECT\n    h.page.pagePath AS current_page,\n    LEAD(h.page.pagePath) OVER w AS next_page,\n    (LEAD(h.time) OVER w - h.time) / 1000.0 AS time_on_page_seconds\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20170131'\n    AND s.trafficSource.campaign LIKE '%Data Share%'\n    AND h.type = 'PAGE'\n  WINDOW w AS (\n    PARTITION BY s.fullVisitorId, s.visitId\n    ORDER BY h.hitNumber\n  )\n)\nSELECT\n  next_page,\n  MAX(time_on_page_seconds) AS max_time_on_home_seconds\nFROM page_transitions\nWHERE STARTS_WITH(current_page, '/home')\n  AND next_page IS NOT NULL\nGROUP BY next_page\nORDER BY COUNT(*) DESC, next_page\nLIMIT 1;"
+}

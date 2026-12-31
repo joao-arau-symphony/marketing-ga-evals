@@ -1,0 +1,8 @@
+{
+ "id": "ga012",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 11.8,
+ "out_tokens": 1279,
+ "sql": "WITH category_tax AS (\n  SELECT\n    it.item_category AS item_category,\n    SAFE_DIVIDE(SUM(e.ecommerce.tax_value_in_usd),\n                SUM(e.ecommerce.purchase_revenue_in_usd)) AS tax_rate\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20201130` AS e,\n       UNNEST(e.items) AS it\n  WHERE e.event_name = 'purchase'\n  GROUP BY it.item_category\n),\ntop_category AS (\n  SELECT item_category\n  FROM category_tax\n  WHERE tax_rate IS NOT NULL\n  ORDER BY tax_rate DESC, item_category\n  LIMIT 1\n)\nSELECT\n  e.ecommerce.transaction_id,\n  e.ecommerce.total_item_quantity,\n  e.ecommerce.purchase_revenue_in_usd,\n  e.ecommerce.purchase_revenue\nFROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20201130` AS e\nWHERE e.event_name = 'purchase'\n  AND EXISTS (\n    SELECT 1\n    FROM UNNEST(e.items) AS it\n    JOIN top_category tc\n      ON it.item_category = tc.item_category\n  )"
+}

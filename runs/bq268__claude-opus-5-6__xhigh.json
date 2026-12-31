@@ -1,0 +1,8 @@
+{
+ "id": "bq268",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 20.4,
+ "out_tokens": 2536,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitStartTime,\n    PARSE_DATE('%Y%m%d', date) AS event_date,\n    device.deviceCategory AS device_category,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(hits) AS h\n      WHERE h.transaction.transactionId IS NOT NULL\n    ) AS has_transaction\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nusers AS (\n  SELECT\n    fullVisitorId,\n    MIN(event_date) AS first_visit_date,\n    ARRAY_AGG(\n      STRUCT(event_date, device_category)\n      ORDER BY visitStartTime DESC, event_date DESC\n      LIMIT 1\n    )[SAFE_OFFSET(0)] AS last_visit,\n    ARRAY_AGG(\n      IF(has_transaction, STRUCT(event_date, device_category), NULL)\n      IGNORE NULLS\n      ORDER BY visitStartTime ASC, event_date ASC\n      LIMIT 1\n    )[SAFE_OFFSET(0)] AS first_transaction\n  FROM sessions\n  GROUP BY fullVisitorId\n),\nlast_events AS (\n  SELECT\n    fullVisitorId,\n    first_visit_date,\n    COALESCE(first_transaction, last_visit) AS last_event\n  FROM users\n)\nSELECT\n  MAX(DATE_DIFF(last_event.event_date, first_visit_date, DAY)) AS longest_days\nFROM last_events\nWHERE last_event.device_category = 'mobile'"
+}

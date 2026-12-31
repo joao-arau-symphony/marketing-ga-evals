@@ -1,0 +1,8 @@
+{
+ "id": "local028",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 9.5,
+ "out_tokens": 1379,
+ "sql": "WITH RECURSIVE months(month_no) AS (\n    SELECT 1\n    UNION ALL\n    SELECT month_no + 1\n    FROM months\n    WHERE month_no < 12\n),\ndelivered AS (\n    SELECT\n        order_id,\n        strftime('%Y', order_delivered_customer_date) AS delivery_year,\n        CAST(strftime('%m', order_delivered_customer_date) AS INTEGER) AS month_no\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND order_delivered_customer_date IS NOT NULL\n)\nSELECT\n    m.month_no AS month,\n    COUNT(CASE WHEN d.delivery_year = '2016' THEN d.order_id END) AS year_2016,\n    COUNT(CASE WHEN d.delivery_year = '2017' THEN d.order_id END) AS year_2017,\n    COUNT(CASE WHEN d.delivery_year = '2018' THEN d.order_id END) AS year_2018\nFROM months AS m\nLEFT JOIN delivered AS d\n    ON d.month_no = m.month_no\nGROUP BY m.month_no\nORDER BY m.month_no;"
+}

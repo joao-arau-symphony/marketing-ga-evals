@@ -1,0 +1,8 @@
+{
+ "id": "bq011",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 37.9,
+ "out_tokens": 4367,
+ "sql": "WITH engaged_events AS (\n  SELECT\n    t.user_pseudo_id,\n    t.event_timestamp\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS t\n  WHERE _TABLE_SUFFIX BETWEEN '20201230' AND '20210108'\n    AND t.user_pseudo_id IS NOT NULL\n    AND t.event_timestamp >  UNIX_MICROS(TIMESTAMP_SUB(TIMESTAMP '2021-01-07 23:59:59 UTC', INTERVAL 7 DAY))\n    AND t.event_timestamp <= UNIX_MICROS(TIMESTAMP '2021-01-07 23:59:59 UTC')\n    AND EXISTS (\n      SELECT 1\n      FROM UNNEST(t.event_params) AS ep\n      WHERE ep.key = 'engagement_time_msec'\n        AND ep.value.int_value > 0\n    )\n),\nusers_7d AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM engaged_events\n),\nusers_2d AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM engaged_events\n  WHERE event_timestamp > UNIX_MICROS(TIMESTAMP_SUB(TIMESTAMP '2021-01-07 23:59:59 UTC', INTERVAL 2 DAY))\n)\nSELECT\n  COUNT(DISTINCT u7.user_pseudo_id) AS n_day_inactive_users_count\nFROM users_7d AS u7\nLEFT JOIN users_2d AS u2\n  ON u7.user_pseudo_id = u2.user_pseudo_id\nWHERE u2.user_pseudo_id IS NULL"
+}

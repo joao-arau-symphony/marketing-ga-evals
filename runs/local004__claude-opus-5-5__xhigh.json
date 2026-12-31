@@ -1,0 +1,8 @@
+{
+ "id": "local004",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 14.4,
+ "out_tokens": 1737,
+ "sql": "WITH order_totals AS (\n    -- Combine all payment rows for an order into one total\n    SELECT\n        order_id,\n        SUM(payment_value) AS order_payment\n    FROM order_payments\n    GROUP BY order_id\n),\ncustomer_stats AS (\n    -- One row per real customer (customer_unique_id)\n    SELECT\n        c.customer_unique_id,\n        COUNT(DISTINCT o.order_id)        AS num_orders,\n        SUM(ot.order_payment)             AS total_payment,\n        MIN(o.order_purchase_timestamp)   AS first_purchase,\n        MAX(o.order_purchase_timestamp)   AS last_purchase\n    FROM customers c\n    JOIN orders o\n        ON o.customer_id = c.customer_id\n    JOIN order_totals ot\n        ON ot.order_id = o.order_id\n    GROUP BY c.customer_unique_id\n)\nSELECT\n    customer_unique_id,\n    num_orders,\n    total_payment * 1.0 / num_orders AS avg_payment_per_order,\n    CASE\n        WHEN JULIANDAY(last_purchase) - JULIANDAY(first_purchase) < 7 THEN 1.0\n        ELSE (JULIANDAY(last_purchase) - JULIANDAY(first_purchase)) / 7.0\n    END AS customer_lifespan_weeks\nFROM customer_stats\nORDER BY avg_payment_per_order DESC\nLIMIT 3;"
+}

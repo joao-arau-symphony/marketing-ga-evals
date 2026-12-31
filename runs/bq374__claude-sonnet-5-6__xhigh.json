@@ -1,0 +1,8 @@
+{
+ "id": "bq374",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 15.3,
+ "out_tokens": 2446,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitId,\n    visitStartTime,\n    date,\n    totals.newVisits AS new_visits,\n    totals.timeOnSite AS time_on_site,\n    totals.transactions AS transactions\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  -- Runs to the end of the data so that later purchases after April 30, 2017 count\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\n\nnew_users AS (\n  -- One row per new user: their initial visit within the period\n  SELECT\n    fullVisitorId,\n    visitId AS first_visit_id,\n    visitStartTime AS first_visit_start,\n    time_on_site AS first_time_on_site\n  FROM sessions\n  WHERE new_visits = 1\n    AND date BETWEEN '20160801' AND '20170430'\n  QUALIFY ROW_NUMBER() OVER (PARTITION BY fullVisitorId ORDER BY visitStartTime) = 1\n),\n\nqualified_users AS (\n  -- Initial visit longer than 5 minutes, followed by a purchase in a later visit\n  SELECT DISTINCT n.fullVisitorId\n  FROM new_users AS n\n  INNER JOIN sessions AS s\n    ON s.fullVisitorId = n.fullVisitorId\n    AND s.visitStartTime > n.first_visit_start\n    AND s.visitId != n.first_visit_id\n  WHERE n.first_time_on_site > 300\n    AND s.transactions > 0\n)\n\nSELECT\n  100 * SAFE_DIVIDE(COUNT(q.fullVisitorId), COUNT(*)) AS pct_new_users_long_first_visit_and_later_purchase\nFROM new_users AS n\nLEFT JOIN qualified_users AS q\n  ON n.fullVisitorId = q.fullVisitorId;"
+}

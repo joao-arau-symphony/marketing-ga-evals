@@ -1,0 +1,8 @@
+{
+ "id": "local035",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 31.6,
+ "out_tokens": 3524,
+ "sql": "WITH ordered AS (\n    SELECT\n        geolocation_state AS state,\n        geolocation_city AS city,\n        geolocation_lat AS lat,\n        geolocation_lng AS lng,\n        LAG(geolocation_state) OVER w AS prev_state,\n        LAG(geolocation_city) OVER w AS prev_city,\n        LAG(geolocation_lat) OVER w AS prev_lat,\n        LAG(geolocation_lng) OVER w AS prev_lng\n    FROM olist_geolocation\n    WINDOW w AS (\n        ORDER BY geolocation_state,\n                 geolocation_city,\n                 geolocation_zip_code_prefix,\n                 geolocation_lat,\n                 geolocation_lng\n    )\n),\ndistances AS (\n    SELECT\n        prev_city,\n        prev_state,\n        city,\n        state,\n        6371 * acos(\n            -- clamp to [-1, 1] to guard against floating-point rounding\n            max(-1.0, min(1.0,\n                cos(radians(prev_lat)) * cos(radians(lat)) * cos(radians(lng) - radians(prev_lng))\n                + sin(radians(prev_lat)) * sin(radians(lat))\n            ))\n        ) AS distance_km\n    FROM ordered\n    -- keep only pairs of different cities (this also drops the first row, which has no predecessor)\n    WHERE city <> prev_city\n       OR state <> prev_state\n)\nSELECT\n    prev_city AS city_1,\n    prev_state AS state_1,\n    city AS city_2,\n    state AS state_2,\n    distance_km\nFROM distances\nORDER BY distance_km DESC\nLIMIT 1;"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "bq009",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 14.2,
+ "out_tokens": 1456,
+ "sql": "WITH sessions_2017 AS (\n  SELECT\n    trafficSource.source AS traffic_source,\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', date)) AS month,\n    totals.totalTransactionRevenue AS revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20171231'\n),\nsource_totals AS (\n  SELECT\n    traffic_source,\n    SUM(revenue) AS total_revenue\n  FROM sessions_2017\n  GROUP BY traffic_source\n),\ntop_source AS (\n  SELECT traffic_source\n  FROM source_totals\n  ORDER BY total_revenue DESC\n  LIMIT 1\n),\nmonthly_revenue AS (\n  SELECT\n    s.traffic_source,\n    s.month,\n    SUM(s.revenue) / 1000000 AS monthly_revenue_millions\n  FROM sessions_2017 s\n  JOIN top_source t\n    ON s.traffic_source = t.traffic_source\n  GROUP BY s.traffic_source, s.month\n  HAVING SUM(s.revenue) IS NOT NULL\n)\nSELECT\n  traffic_source,\n  ROUND(MAX(monthly_revenue_millions) - MIN(monthly_revenue_millions), 2) AS monthly_revenue_diff_millions\nFROM monthly_revenue\nGROUP BY traffic_source"
+}

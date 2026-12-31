@@ -1,0 +1,8 @@
+{
+ "id": "local035",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 16.4,
+ "out_tokens": 1753,
+ "sql": "WITH ordered AS (\n    SELECT\n        geolocation_state,\n        geolocation_city,\n        geolocation_zip_code_prefix,\n        geolocation_lat,\n        geolocation_lng,\n        LAG(geolocation_state) OVER w AS prev_state,\n        LAG(geolocation_city)  OVER w AS prev_city,\n        LAG(geolocation_lat)   OVER w AS prev_lat,\n        LAG(geolocation_lng)   OVER w AS prev_lng\n    FROM olist_geolocation\n    WINDOW w AS (\n        ORDER BY geolocation_state,\n                 geolocation_city,\n                 geolocation_zip_code_prefix,\n                 geolocation_lat,\n                 geolocation_lng\n    )\n),\ndistances AS (\n    SELECT\n        prev_state,\n        prev_city,\n        geolocation_state,\n        geolocation_city,\n        6371.0 * ACOS(\n            MIN(1.0, MAX(-1.0,\n                COS(prev_lat * 3.141592653589793 / 180.0)\n              * COS(geolocation_lat * 3.141592653589793 / 180.0)\n              * COS((geolocation_lng - prev_lng) * 3.141592653589793 / 180.0)\n              + SIN(prev_lat * 3.141592653589793 / 180.0)\n              * SIN(geolocation_lat * 3.141592653589793 / 180.0)\n            ))\n        ) AS distance_km\n    FROM ordered\n    WHERE prev_lat IS NOT NULL\n      AND prev_lng IS NOT NULL\n      AND geolocation_lat IS NOT NULL\n      AND geolocation_lng IS NOT NULL\n)\nSELECT\n    prev_state        AS city1_state,\n    prev_city         AS city1,\n    geolocation_state AS city2_state,\n    geolocation_city  AS city2,\n    distance_km\nFROM distances\nORDER BY distance_km DESC\nLIMIT 1;"
+}

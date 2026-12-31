@@ -1,0 +1,8 @@
+{
+ "id": "bq008",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 15.5,
+ "out_tokens": 1573,
+ "sql": "WITH pageviews AS (\n  SELECT\n    h.page.pagePath AS page_path,\n    h.time AS hit_time_ms,\n    LEAD(h.page.pagePath) OVER session_window AS next_page,\n    LEAD(h.time) OVER session_window AS next_hit_time_ms\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n    UNNEST(s.hits) AS h\n  WHERE s._TABLE_SUFFIX BETWEEN '20170101' AND '20170131'\n    AND s.trafficSource.campaign LIKE '%Data Share%'\n    AND h.type = 'PAGE'\n  WINDOW session_window AS (\n    PARTITION BY s.fullVisitorId, s.visitId, s.visitStartTime, s.date\n    ORDER BY h.hitNumber\n  )\n),\nhome_transitions AS (\n  SELECT\n    next_page,\n    (next_hit_time_ms - hit_time_ms) / 1000 AS seconds_on_home\n  FROM pageviews\n  WHERE page_path LIKE '/home%'\n    AND next_page IS NOT NULL\n),\npage_counts AS (\n  SELECT\n    next_page,\n    COUNT(*) AS visit_count\n  FROM home_transitions\n  GROUP BY next_page\n)\nSELECT\n  next_page AS most_common_next_page,\n  (SELECT MAX(seconds_on_home) FROM home_transitions) AS max_seconds_on_home\nFROM page_counts\nORDER BY visit_count DESC, next_page\nLIMIT 1"
+}

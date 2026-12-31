@@ -1,0 +1,8 @@
+{
+ "id": "bq003",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 15.5,
+ "out_tokens": 2675,
+ "sql": "WITH sessions AS (\n  SELECT\n    FORMAT_DATE('%Y%m', PARSE_DATE('%Y%m%d', date)) AS month,\n    fullVisitorId,\n    totals.pageviews AS pageviews,\n    totals.transactions AS transactions,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(hits) AS h, UNNEST(h.product) AS p\n      WHERE p.productRevenue IS NOT NULL\n    ) AS has_product_revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_2017*`\n  WHERE _TABLE_SUFFIX BETWEEN '0401' AND '0731'\n),\n\nclassified AS (\n  SELECT\n    month,\n    fullVisitorId,\n    pageviews,\n    CASE\n      WHEN transactions >= 1 AND has_product_revenue THEN 'purchase'\n      WHEN transactions IS NULL AND NOT has_product_revenue THEN 'non_purchase'\n    END AS session_type\n  FROM sessions\n)\n\nSELECT\n  month,\n  SAFE_DIVIDE(\n    SUM(IF(session_type = 'purchase', pageviews, NULL)),\n    COUNT(DISTINCT IF(session_type = 'purchase', fullVisitorId, NULL))\n  ) AS avg_pageviews_purchase,\n  SAFE_DIVIDE(\n    SUM(IF(session_type = 'non_purchase', pageviews, NULL)),\n    COUNT(DISTINCT IF(session_type = 'non_purchase', fullVisitorId, NULL))\n  ) AS avg_pageviews_non_purchase\nFROM classified\nWHERE session_type IS NOT NULL\nGROUP BY month\nORDER BY month;"
+}

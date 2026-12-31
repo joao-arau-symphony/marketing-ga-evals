@@ -1,0 +1,8 @@
+{
+ "id": "ga011",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 12.3,
+ "out_tokens": 1280,
+ "sql": "WITH page_views AS (\n  SELECT\n    (\n      SELECT ep.value.string_value\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_location'\n      LIMIT 1\n    ) AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND event_name = 'page_view'\n),\ncleaned AS (\n  SELECT\n    CONCAT(\n      '/',\n      TRIM(\n        REGEXP_REPLACE(\n          IFNULL(REGEXP_EXTRACT(page_location, r'^[a-zA-Z]+://[^/?#]+([^?#]*)'), ''),\n          r'/+',\n          '/'\n        ),\n        '/'\n      )\n    ) AS page_path\n  FROM page_views\n  WHERE LOWER(NET.HOST(page_location)) = 'shop.googlemerchandisestore.com'\n)\nSELECT\n  page_path\nFROM cleaned\nGROUP BY page_path\nORDER BY COUNT(*) DESC, page_path\nLIMIT 1 OFFSET 1"
+}

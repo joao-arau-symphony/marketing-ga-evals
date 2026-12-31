@@ -1,0 +1,8 @@
+{
+ "id": "ga004",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 8.8,
+ "out_tokens": 806,
+ "sql": "WITH user_stats AS (\n  SELECT\n    user_pseudo_id,\n    COUNTIF(event_name = 'page_view') AS pageviews,\n    MAX(IF(event_name = 'purchase', 1, 0)) AS is_purchaser\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n  GROUP BY user_pseudo_id\n),\ngroup_avgs AS (\n  SELECT\n    AVG(IF(is_purchaser = 1, pageviews, NULL)) AS avg_pageviews_purchasers,\n    AVG(IF(is_purchaser = 0, pageviews, NULL)) AS avg_pageviews_non_purchasers\n  FROM user_stats\n)\nSELECT\n  avg_pageviews_purchasers,\n  avg_pageviews_non_purchasers,\n  avg_pageviews_purchasers - avg_pageviews_non_purchasers AS avg_pageview_difference\nFROM group_avgs"
+}

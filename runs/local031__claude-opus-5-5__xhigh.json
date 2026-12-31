@@ -1,0 +1,8 @@
+{
+ "id": "local031",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 11.4,
+ "out_tokens": 1168,
+ "sql": "WITH delivered AS (\n    SELECT\n        strftime('%Y', order_delivered_customer_date) AS yr,\n        strftime('%m', order_delivered_customer_date) AS mo\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND order_delivered_customer_date IS NOT NULL\n      AND strftime('%Y', order_delivered_customer_date) IN ('2016', '2017', '2018')\n),\nlowest_year AS (\n    SELECT yr\n    FROM delivered\n    GROUP BY yr\n    ORDER BY COUNT(*) ASC\n    LIMIT 1\n),\nmonthly AS (\n    SELECT yr, mo, COUNT(*) AS monthly_volume\n    FROM delivered\n    WHERE yr = (SELECT yr FROM lowest_year)\n    GROUP BY yr, mo\n)\nSELECT MAX(monthly_volume) AS highest_monthly_delivered_orders\nFROM monthly;"
+}

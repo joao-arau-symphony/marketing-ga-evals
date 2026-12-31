@@ -1,0 +1,8 @@
+{
+ "id": "ga002",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 9.0,
+ "out_tokens": 1237,
+ "sql": "WITH purchased_items AS (\n  SELECT\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', e.event_date)) AS month,\n    e.user_pseudo_id,\n    i.item_name,\n    i.quantity\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN UNNEST(e.items) AS i\n  WHERE e._TABLE_SUFFIX BETWEEN '20201101' AND '20210131'\n    AND e.event_name = 'purchase'\n),\n\ntee_buyers AS (\n  SELECT DISTINCT\n    month,\n    user_pseudo_id\n  FROM purchased_items\n  WHERE item_name = 'Google Red Speckled Tee'\n)\n\nSELECT\n  p.month,\n  p.item_name AS product_name,\n  SUM(p.quantity) AS total_quantity\nFROM purchased_items AS p\nINNER JOIN tee_buyers AS b\n  ON p.month = b.month\n  AND p.user_pseudo_id = b.user_pseudo_id\nWHERE p.item_name != 'Google Red Speckled Tee'\nGROUP BY\n  p.month,\n  p.item_name\nQUALIFY RANK() OVER (PARTITION BY p.month ORDER BY SUM(p.quantity) DESC) = 1\nORDER BY\n  p.month,\n  product_name;"
+}

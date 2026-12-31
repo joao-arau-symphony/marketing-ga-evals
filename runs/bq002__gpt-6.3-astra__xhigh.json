@@ -1,0 +1,8 @@
+{
+ "id": "bq002",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 20.6,
+ "out_tokens": 835,
+ "sql": "WITH daily_revenue AS (\n  SELECT\n    s.trafficSource.source AS traffic_source,\n    PARSE_DATE('%Y%m%d', s.date) AS session_date,\n    SUM(p.productRevenue) / NUMERIC '1000000' AS daily_revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  CROSS JOIN UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20170630'\n    AND p.productRevenue IS NOT NULL\n  GROUP BY traffic_source, session_date\n),\nperiod_revenue AS (\n  SELECT\n    traffic_source,\n    daily_revenue,\n    SUM(daily_revenue) OVER (\n      PARTITION BY traffic_source, DATE_TRUNC(session_date, WEEK)\n    ) AS weekly_revenue,\n    SUM(daily_revenue) OVER (\n      PARTITION BY traffic_source, DATE_TRUNC(session_date, MONTH)\n    ) AS monthly_revenue\n  FROM daily_revenue\n)\nSELECT\n  traffic_source,\n  MAX(daily_revenue) / 1000000 AS max_daily_revenue_millions,\n  MAX(weekly_revenue) / 1000000 AS max_weekly_revenue_millions,\n  MAX(monthly_revenue) / 1000000 AS max_monthly_revenue_millions\nFROM period_revenue\nGROUP BY traffic_source\nORDER BY SUM(daily_revenue) DESC, traffic_source\nLIMIT 1;"
+}

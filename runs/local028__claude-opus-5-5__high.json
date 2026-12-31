@@ -1,0 +1,8 @@
+{
+ "id": "local028",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 7.1,
+ "out_tokens": 654,
+ "sql": "WITH RECURSIVE months(m) AS (\n    SELECT 1\n    UNION ALL\n    SELECT m + 1 FROM months WHERE m < 12\n),\ndelivered AS (\n    SELECT\n        CAST(strftime('%m', order_delivered_customer_date) AS INTEGER) AS month_num,\n        strftime('%Y', order_delivered_customer_date) AS yr\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND order_delivered_customer_date IS NOT NULL\n      AND strftime('%Y', order_delivered_customer_date) IN ('2016', '2017', '2018')\n)\nSELECT\n    months.m AS month,\n    COALESCE(SUM(CASE WHEN d.yr = '2016' THEN 1 ELSE 0 END), 0) AS year_2016,\n    COALESCE(SUM(CASE WHEN d.yr = '2017' THEN 1 ELSE 0 END), 0) AS year_2017,\n    COALESCE(SUM(CASE WHEN d.yr = '2018' THEN 1 ELSE 0 END), 0) AS year_2018\nFROM months\nLEFT JOIN delivered d ON d.month_num = months.m\nGROUP BY months.m\nORDER BY months.m;"
+}

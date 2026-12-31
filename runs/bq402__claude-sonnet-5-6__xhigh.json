@@ -1,0 +1,8 @@
+{
+ "id": "bq402",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 10.7,
+ "out_tokens": 1544,
+ "sql": "WITH visitor_totals AS (\n  -- One row per visitor; SUM stays NULL if the visitor never had a transaction\n  SELECT\n    fullVisitorId,\n    SUM(totals.transactions) AS total_transactions\n  FROM\n    `data-to-insights.ecommerce.web_analytics`\n  GROUP BY\n    fullVisitorId\n)\nSELECT\n  COUNT(*) AS unique_visitors,\n  COUNT(total_transactions) AS unique_purchasers,\n  SAFE_DIVIDE(COUNT(total_transactions), COUNT(*)) AS conversion_rate,\n  AVG(total_transactions) AS avg_transactions_per_purchaser\nFROM\n  visitor_totals;"
+}

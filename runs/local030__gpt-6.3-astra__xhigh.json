@@ -1,0 +1,8 @@
+{
+ "id": "local030",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 9.0,
+ "out_tokens": 258,
+ "sql": "WITH lowest_five_cities AS (\n    SELECT\n        c.customer_city,\n        COALESCE(SUM(p.payment_value), 0) AS total_payments,\n        COUNT(DISTINCT o.order_id) AS delivered_order_count\n    FROM olist_orders AS o\n    JOIN olist_customers AS c ON o.customer_id = c.customer_id\n    LEFT JOIN olist_order_payments AS p ON o.order_id = p.order_id\n    WHERE o.order_status = 'delivered'\n      AND c.customer_city IS NOT NULL\n    GROUP BY c.customer_city\n    ORDER BY total_payments ASC, c.customer_city ASC\n    LIMIT 5\n)\nSELECT\n    AVG(total_payments) AS avg_total_payments,\n    AVG(delivered_order_count) AS avg_delivered_order_count\nFROM lowest_five_cities;"
+}

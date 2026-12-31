@@ -1,0 +1,8 @@
+{
+ "id": "ga012",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 12.3,
+ "out_tokens": 1734,
+ "sql": "WITH purchases AS (\n  SELECT\n    ecommerce,\n    items\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20201130`\n  WHERE event_name = 'purchase'\n),\ntop_category AS (\n  SELECT\n    category\n  FROM purchases AS p\n  -- Count each purchase once per category, so event-level tax and revenue\n  -- are not repeated for every item in the same category.\n  CROSS JOIN UNNEST(ARRAY(\n    SELECT DISTINCT i.item_category\n    FROM UNNEST(p.items) AS i\n    WHERE i.item_category IS NOT NULL\n  )) AS category\n  GROUP BY category\n  ORDER BY\n    SAFE_DIVIDE(SUM(p.ecommerce.tax_value_in_usd), SUM(p.ecommerce.purchase_revenue_in_usd)) DESC,\n    category\n  LIMIT 1\n)\nSELECT\n  p.ecommerce.transaction_id,\n  p.ecommerce.total_item_quantity,\n  p.ecommerce.purchase_revenue_in_usd,\n  p.ecommerce.purchase_revenue\nFROM purchases AS p\nCROSS JOIN top_category AS t\nWHERE EXISTS (\n  SELECT 1\n  FROM UNNEST(p.items) AS i\n  WHERE i.item_category = t.category\n);"
+}

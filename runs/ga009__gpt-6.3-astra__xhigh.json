@@ -1,0 +1,8 @@
+{
+ "id": "ga009",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 10.5,
+ "out_tokens": 334,
+ "sql": "WITH user_sessions AS (\n  SELECT\n    user_pseudo_id,\n    COUNT(DISTINCT IF(\n      (SELECT value.string_value\n       FROM UNNEST(event_params)\n       WHERE key = 'session_engaged') = '1',\n      (SELECT value.int_value\n       FROM UNNEST(event_params)\n       WHERE key = 'ga_session_id'),\n      NULL\n    )) AS engaged_sessions\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND user_pseudo_id IS NOT NULL\n  GROUP BY user_pseudo_id\n)\nSELECT\n  AVG(engaged_sessions) AS avg_engaged_sessions_per_user\nFROM user_sessions;"
+}

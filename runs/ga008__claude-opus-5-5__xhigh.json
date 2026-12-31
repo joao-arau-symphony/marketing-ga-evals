@@ -1,0 +1,8 @@
+{
+ "id": "ga008",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 11.1,
+ "out_tokens": 1174,
+ "sql": "WITH nov_events AS (\n  SELECT\n    event_date,\n    event_name,\n    user_pseudo_id\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'\n),\npurchasers AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM nov_events\n  WHERE event_name = 'purchase'\n    AND user_pseudo_id IS NOT NULL\n),\ndaily_user_pageviews AS (\n  SELECT\n    e.event_date,\n    e.user_pseudo_id,\n    COUNT(*) AS page_views\n  FROM nov_events AS e\n  JOIN purchasers AS p\n    ON e.user_pseudo_id = p.user_pseudo_id\n  WHERE e.event_name = 'page_view'\n  GROUP BY e.event_date, e.user_pseudo_id\n)\nSELECT\n  PARSE_DATE('%Y%m%d', event_date) AS day,\n  SUM(page_views) AS total_page_views,\n  SUM(page_views) / COUNT(DISTINCT user_pseudo_id) AS avg_page_views_per_user\nFROM daily_user_pageviews\nGROUP BY day\nORDER BY day"
+}

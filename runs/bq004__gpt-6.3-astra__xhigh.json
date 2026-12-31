@@ -1,0 +1,8 @@
+{
+ "id": "bq004",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 18.8,
+ "out_tokens": 487,
+ "sql": "WITH purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  CROSS JOIN UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20170701' AND '20170731'\n    AND h.eCommerceAction.action_type = '6'\n    AND p.isImpression IS NOT TRUE\n    AND p.productQuantity > 0\n  QUALIFY COUNTIF(LOWER(p.v2ProductName) LIKE '%youtube%')\n    OVER (PARTITION BY s.fullVisitorId) > 0\n)\nSELECT\n  product_name,\n  SUM(quantity) AS total_quantity_purchased\nFROM purchases\nWHERE LOWER(product_name) NOT LIKE '%youtube%'\nGROUP BY product_name\nORDER BY total_quantity_purchased DESC, product_name\nLIMIT 1;"
+}

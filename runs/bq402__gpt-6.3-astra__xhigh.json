@@ -1,0 +1,8 @@
+{
+ "id": "bq402",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 7.3,
+ "out_tokens": 168,
+ "sql": "WITH visitor_transactions AS (\n  SELECT\n    fullVisitorId,\n    SUM(totals.transactions) AS transaction_count\n  FROM `data-to-insights.ecommerce.web_analytics`\n  WHERE fullVisitorId IS NOT NULL\n  GROUP BY fullVisitorId\n)\nSELECT\n  SAFE_DIVIDE(COUNT(transaction_count), COUNT(*)) AS conversion_rate,\n  AVG(transaction_count) AS avg_transactions_per_purchaser\nFROM visitor_transactions;"
+}

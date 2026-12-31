@@ -1,0 +1,8 @@
+{
+ "id": "bq010",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 17.9,
+ "out_tokens": 697,
+ "sql": "WITH july_purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity,\n    LOWER(REPLACE(TRIM(p.v2ProductName), '\u2019', \"'\")) = \"youtube men's vintage henley\" AS is_henley\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  CROSS JOIN UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20170701' AND '20170731'\n    AND h.eCommerceAction.action_type = '6'\n    AND p.isImpression IS NOT TRUE\n    AND p.productQuantity > 0\n)\nSELECT product_name\nFROM july_purchases\nWHERE NOT is_henley\n  AND fullVisitorId IN (\n    SELECT fullVisitorId\n    FROM july_purchases\n    WHERE is_henley\n  )\nGROUP BY product_name\nORDER BY SUM(quantity) DESC, product_name\nLIMIT 1;"
+}

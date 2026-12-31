@@ -1,0 +1,8 @@
+{
+ "id": "ga012",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 23.6,
+ "out_tokens": 1012,
+ "sql": "WITH purchases AS (\n  SELECT\n    item_category,\n    e.ecommerce.transaction_id,\n    e.ecommerce.total_item_quantity,\n    e.ecommerce.tax_value_in_usd,\n    e.ecommerce.purchase_revenue_in_usd,\n    e.ecommerce.purchase_revenue\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20201130` AS e\n  CROSS JOIN UNNEST(ARRAY(\n    SELECT DISTINCT i.item_category\n    FROM UNNEST(e.items) AS i\n    WHERE i.item_category IS NOT NULL\n  )) AS item_category\n  WHERE e.event_name = 'purchase'\n),\ntop_category AS (\n  SELECT\n    item_category,\n    SAFE_DIVIDE(\n      SUM(tax_value_in_usd),\n      SUM(purchase_revenue_in_usd)\n    ) AS tax_rate\n  FROM purchases\n  GROUP BY item_category\n  HAVING tax_rate IS NOT NULL\n  ORDER BY tax_rate DESC, item_category\n  LIMIT 1\n)\nSELECT\n  p.transaction_id,\n  p.total_item_quantity,\n  p.purchase_revenue_in_usd,\n  p.purchase_revenue\nFROM purchases AS p\nINNER JOIN top_category AS t\n  ON p.item_category = t.item_category;"
+}

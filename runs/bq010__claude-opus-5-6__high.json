@@ -1,0 +1,8 @@
+{
+ "id": "bq010",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 10.2,
+ "out_tokens": 966,
+ "sql": "WITH purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity,\n    -- Normalize case and curly/straight apostrophes for reliable matching\n    LOWER(TRIM(REPLACE(p.v2ProductName, '\u2019', \"'\"))) = \"youtube men's vintage henley\" AS is_henley\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_201707*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE h.eCommerceAction.action_type = '6'\n    AND p.productRevenue IS NOT NULL\n    AND p.v2ProductName IS NOT NULL\n),\nhenley_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM purchases\n  WHERE is_henley\n)\nSELECT\n  pu.product_name,\n  SUM(pu.quantity) AS total_quantity_sold\nFROM purchases AS pu\nINNER JOIN henley_buyers AS b\n  ON pu.fullVisitorId = b.fullVisitorId\nWHERE NOT pu.is_henley\nGROUP BY pu.product_name\nORDER BY total_quantity_sold DESC, pu.product_name\nLIMIT 1"
+}

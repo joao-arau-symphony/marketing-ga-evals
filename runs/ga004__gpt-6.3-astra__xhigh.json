@@ -1,0 +1,8 @@
+{
+ "id": "ga004",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 7.5,
+ "out_tokens": 194,
+ "sql": "WITH user_pageviews AS (\n  SELECT\n    user_pseudo_id,\n    COUNTIF(event_name = 'page_view') AS pageviews,\n    COUNTIF(event_name = 'purchase') > 0 AS is_purchaser\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND user_pseudo_id IS NOT NULL\n  GROUP BY user_pseudo_id\n)\nSELECT\n  AVG(IF(is_purchaser, pageviews, NULL))\n  - AVG(IF(NOT is_purchaser, pageviews, NULL)) AS avg_pageview_difference\nFROM user_pageviews;"
+}

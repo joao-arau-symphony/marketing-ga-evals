@@ -1,0 +1,8 @@
+{
+ "id": "local029",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 11.8,
+ "out_tokens": 1739,
+ "sql": "WITH delivered AS (\n    SELECT\n        c.customer_unique_id,\n        o.order_id,\n        c.customer_city,\n        c.customer_state,\n        ROW_NUMBER() OVER (\n            PARTITION BY c.customer_unique_id\n            ORDER BY o.order_purchase_timestamp DESC, o.order_id\n        ) AS recency_rank\n    FROM olist_orders AS o\n    JOIN olist_customers AS c\n        ON c.customer_id = o.customer_id\n    WHERE o.order_status = 'delivered'\n),\ntop_customers AS (\n    SELECT\n        customer_unique_id,\n        COUNT(DISTINCT order_id) AS delivered_orders,\n        MAX(CASE WHEN recency_rank = 1 THEN customer_city END) AS customer_city,\n        MAX(CASE WHEN recency_rank = 1 THEN customer_state END) AS customer_state\n    FROM delivered\n    GROUP BY customer_unique_id\n    ORDER BY delivered_orders DESC, customer_unique_id\n    LIMIT 3\n)\nSELECT\n    t.customer_unique_id,\n    t.delivered_orders,\n    AVG(p.payment_value) AS avg_payment_value,\n    t.customer_city,\n    t.customer_state\nFROM top_customers AS t\nJOIN delivered AS d\n    ON d.customer_unique_id = t.customer_unique_id\nLEFT JOIN olist_order_payments AS p\n    ON p.order_id = d.order_id\nGROUP BY\n    t.customer_unique_id,\n    t.delivered_orders,\n    t.customer_city,\n    t.customer_state\nORDER BY\n    t.delivered_orders DESC,\n    t.customer_unique_id;"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "ga007",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 17.3,
+ "out_tokens": 706,
+ "sql": "WITH page_views AS (\n  SELECT\n    (\n      SELECT ep.value.string_value\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_location'\n      LIMIT 1\n    ) AS page_url\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE event_name = 'page_view'\n),\nurl_segments AS (\n  SELECT\n    SPLIT(LOWER(REGEXP_REPLACE(page_url, r'[?#].*$', '')), '/') AS segments\n  FROM page_views\n)\nSELECT\n  100 * SAFE_DIVIDE(\n    COUNTIF(\n      ARRAY_LENGTH(segments) >= 5\n      AND STRPOS(ARRAY_REVERSE(segments)[SAFE_OFFSET(0)], '+') > 0\n      AND REGEXP_CONTAINS(\n        REPLACE(\n          CONCAT(segments[SAFE_ORDINAL(4)], '/', segments[SAFE_ORDINAL(5)]),\n          '+',\n          ' '\n        ),\n        r'accessories|apparel|brands|campus collection|drinkware|electronics|google redesign|lifestyle|nest|new 2015 logo|notebooks journals|office|shop by brand|small goods|stationery|wearables'\n      )\n    ),\n    COUNT(*)\n  ) AS pdp_page_view_percentage\nFROM url_segments;"
+}

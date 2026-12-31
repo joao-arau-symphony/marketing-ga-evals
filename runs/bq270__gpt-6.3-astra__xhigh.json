@@ -1,0 +1,8 @@
+{
+ "id": "bq270",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 27.3,
+ "out_tokens": 828,
+ "sql": "WITH monthly_actions AS (\n  SELECT\n    SUBSTR(s.date, 1, 6) AS month,\n    COUNTIF(h.eCommerceAction.action_type = '2') AS product_detail_views,\n    COUNTIF(h.eCommerceAction.action_type = '3') AS add_to_carts,\n    COUNTIF(h.eCommerceAction.action_type = '6') AS purchases\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  CROSS JOIN UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20170331'\n    AND h.eCommerceAction.action_type IN ('2', '3', '6')\n    AND p.isImpression IS NOT TRUE\n    AND p.v2ProductName IS NOT NULL\n  GROUP BY month\n)\nSELECT\n  month,\n  ROUND(100 * SAFE_DIVIDE(add_to_carts, product_detail_views), 2) AS add_to_cart_rate_pct,\n  ROUND(100 * SAFE_DIVIDE(purchases, product_detail_views), 2) AS purchase_rate_pct\nFROM monthly_actions\nORDER BY month;"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "local035",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 14.2,
+ "out_tokens": 551,
+ "sql": "WITH consecutive_cities AS (\n    SELECT\n        LAG(geolocation_city) OVER w AS previous_city,\n        geolocation_city AS current_city,\n        RADIANS(LAG(geolocation_lat) OVER w) AS lat1,\n        RADIANS(geolocation_lat) AS lat2,\n        RADIANS(LAG(geolocation_lng) OVER w) AS lon1,\n        RADIANS(geolocation_lng) AS lon2\n    FROM olist_geolocation\n    WINDOW w AS (\n        ORDER BY\n            geolocation_state,\n            geolocation_city,\n            geolocation_zip_code_prefix,\n            geolocation_lat,\n            geolocation_lng\n    )\n),\ndistances AS (\n    SELECT\n        previous_city,\n        current_city,\n        6371.0 * ACOS(\n            MAX(-1.0, MIN(1.0,\n                COS(lat1) * COS(lat2) * COS(lon2 - lon1)\n                + SIN(lat1) * SIN(lat2)\n            ))\n        ) AS distance_km\n    FROM consecutive_cities\n    WHERE previous_city IS NOT NULL\n)\nSELECT previous_city, current_city\nFROM distances\nORDER BY distance_km DESC\nLIMIT 1;"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "ga013",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 75.0,
+ "out_tokens": 8977,
+ "sql": "WITH categories AS (\n  SELECT [\n    'accessories', 'apparel', 'brands', 'campus+collection', 'drinkware',\n    'electronics', 'google+redesign', 'lifestyle', 'nest', 'new+2015+logo',\n    'notebooks+journals', 'office', 'shop+by+brand', 'small+goods',\n    'stationery', 'wearables'\n  ] AS cats\n),\npage_views AS (\n  SELECT\n    event_timestamp,\n    (SELECT MAX(ep.value.string_value)\n       FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_title')    AS page_title,\n    (SELECT MAX(ep.value.string_value)\n       FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_location') AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE user_pseudo_id = '1402138.5184246691'\n    AND event_name = 'page_view'\n),\nsegmented AS (\n  SELECT\n    pv.event_timestamp,\n    pv.page_title,\n    SPLIT(pv.page_location, '/')                         AS segs,\n    ARRAY_REVERSE(SPLIT(pv.page_location, '/'))[SAFE_OFFSET(0)] AS last_seg,\n    c.cats\n  FROM page_views AS pv\n  CROSS JOIN categories AS c\n)\nSELECT\n  CASE\n    WHEN ARRAY_LENGTH(segs) >= 5\n         AND STRPOS(last_seg, '+') > 0\n         AND (LOWER(segs[SAFE_OFFSET(3)]) IN UNNEST(cats)\n              OR LOWER(segs[SAFE_OFFSET(4)]) IN UNNEST(cats))\n      THEN 'PDP'\n    WHEN ARRAY_LENGTH(segs) >= 5\n         AND STRPOS(last_seg, '+') = 0\n         AND (LOWER(segs[SAFE_OFFSET(3)]) IN UNNEST(cats)\n              OR LOWER(segs[SAFE_OFFSET(4)]) IN UNNEST(cats))\n      THEN 'PLP'\n    ELSE page_title\n  END AS page_name\nFROM segmented\nORDER BY event_timestamp"
+}

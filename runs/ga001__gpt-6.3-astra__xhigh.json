@@ -1,0 +1,8 @@
+{
+ "id": "ga001",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 11.7,
+ "out_tokens": 406,
+ "sql": "SELECT\n  item.item_name,\n  SUM(item.quantity) AS total_quantity\nFROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\nCROSS JOIN UNNEST(e.items) AS item\nWHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n  AND e.event_name = 'purchase'\n  AND EXISTS (\n    SELECT 1\n    FROM UNNEST(e.items) AS tee\n    WHERE tee.item_name = 'Google Navy Speckled Tee'\n  )\n  AND item.item_name != 'Google Navy Speckled Tee'\nGROUP BY item.item_name\nORDER BY total_quantity DESC, item.item_name\nLIMIT 1;"
+}

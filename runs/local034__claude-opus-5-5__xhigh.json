@@ -1,0 +1,8 @@
+{
+ "id": "local034",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 11.5,
+ "out_tokens": 1098,
+ "sql": "WITH category_payment_counts AS (\n    SELECT\n        p.product_category_name,\n        pay.payment_type,\n        COUNT(*) AS payment_count\n    FROM olist_order_items AS oi\n    JOIN olist_products AS p\n        ON oi.product_id = p.product_id\n    JOIN olist_order_payments AS pay\n        ON oi.order_id = pay.order_id\n    GROUP BY\n        p.product_category_name,\n        pay.payment_type\n),\ntop_method_per_category AS (\n    SELECT\n        product_category_name,\n        MAX(payment_count) AS top_payment_count\n    FROM category_payment_counts\n    GROUP BY product_category_name\n)\nSELECT\n    AVG(top_payment_count) AS avg_payments_most_preferred_method\nFROM top_method_per_category;"
+}

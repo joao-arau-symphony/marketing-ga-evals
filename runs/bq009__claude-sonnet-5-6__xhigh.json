@@ -1,0 +1,8 @@
+{
+ "id": "bq009",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 34.2,
+ "out_tokens": 5228,
+ "sql": "WITH monthly AS (\n  SELECT\n    trafficSource.source AS traffic_source,\n    SUBSTR(date, 1, 6) AS month,\n    -- Raw values are the revenue multiplied by 10^6; months with no sales count as 0\n    IFNULL(SUM(totals.totalTransactionRevenue), 0) AS revenue_micros\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_2017*`\n  GROUP BY traffic_source, month\n),\n\ntop_source AS (\n  SELECT traffic_source\n  FROM monthly\n  GROUP BY traffic_source\n  ORDER BY SUM(revenue_micros) DESC\n  LIMIT 1\n)\n\nSELECT\n  traffic_source,\n  ROUND((MAX(revenue_micros) - MIN(revenue_micros)) / 1e12, 2) AS difference_millions,\n  ROUND((MAX(revenue_micros) - MIN(revenue_micros)) / 1e6, 2) AS difference_usd\nFROM monthly\nINNER JOIN top_source USING (traffic_source)\nGROUP BY traffic_source;"
+}

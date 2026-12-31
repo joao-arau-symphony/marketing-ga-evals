@@ -1,0 +1,8 @@
+{
+ "id": "ga002",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 17.3,
+ "out_tokens": 714,
+ "sql": "WITH purchases AS (\n  SELECT\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', e.event_date)) AS purchase_month,\n    e.user_pseudo_id,\n    i.item_name,\n    i.quantity\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN UNNEST(e.items) AS i\n  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20210131'\n    AND e.event_name = 'purchase'\n    AND e.user_pseudo_id IS NOT NULL\n),\ntee_buyer_purchases AS (\n  SELECT *\n  FROM purchases\n  QUALIFY COUNTIF(item_name = 'Google Red Speckled Tee')\n    OVER (PARTITION BY purchase_month, user_pseudo_id) > 0\n)\nSELECT\n  purchase_month,\n  item_name,\n  SUM(quantity) AS total_quantity\nFROM tee_buyer_purchases\nWHERE item_name != 'Google Red Speckled Tee'\nGROUP BY purchase_month, item_name\nQUALIFY RANK() OVER (\n  PARTITION BY purchase_month\n  ORDER BY SUM(quantity) DESC\n) = 1\nORDER BY purchase_month, item_name;"
+}

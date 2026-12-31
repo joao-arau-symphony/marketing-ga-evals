@@ -1,0 +1,8 @@
+{
+ "id": "ga004",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 7.7,
+ "out_tokens": 953,
+ "sql": "WITH user_stats AS (\n  SELECT\n    user_pseudo_id,\n    COUNTIF(event_name = 'page_view') AS pageviews,\n    LOGICAL_OR(event_name = 'purchase') AS is_purchaser\n  FROM\n    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE\n    _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n  GROUP BY\n    user_pseudo_id\n)\nSELECT\n  AVG(IF(is_purchaser, pageviews, NULL))\n    - AVG(IF(NOT is_purchaser, pageviews, NULL)) AS avg_pageview_difference\nFROM\n  user_stats;"
+}

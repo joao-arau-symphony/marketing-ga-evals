@@ -1,0 +1,8 @@
+{
+ "id": "bq008",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 21.4,
+ "out_tokens": 3331,
+ "sql": "WITH pageviews AS (\n  SELECT\n    h.page.pagePath AS page_path,\n    h.time AS hit_time_ms,\n    LEAD(h.page.pagePath) OVER session_window AS next_page,\n    LEAD(h.time) OVER session_window AS next_time_ms\n  FROM\n    `bigquery-public-data.google_analytics_sample.ga_sessions_201701*` AS s,\n    UNNEST(s.hits) AS h\n  WHERE\n    s.trafficSource.campaign LIKE '%Data Share%'\n    AND h.type = 'PAGE'\n  WINDOW session_window AS (\n    PARTITION BY s.fullVisitorId, s.visitId, s.date\n    ORDER BY h.hitNumber\n  )\n)\nSELECT\n  next_page,\n  MAX((next_time_ms - hit_time_ms) / 1000) AS max_time_on_home_seconds\nFROM pageviews\nWHERE\n  page_path LIKE '/home%'\n  AND next_page IS NOT NULL\nGROUP BY next_page\nORDER BY COUNT(*) DESC, next_page\nLIMIT 1;"
+}

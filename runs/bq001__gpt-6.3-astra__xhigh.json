@@ -1,0 +1,8 @@
+{
+ "id": "bq001",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 10.7,
+ "out_tokens": 348,
+ "sql": "WITH february_sessions AS (\n  SELECT\n    fullVisitorId,\n    PARSE_DATE('%Y%m%d', date) AS visit_date,\n    MIN(PARSE_DATE('%Y%m%d', date)) OVER (\n      PARTITION BY fullVisitorId\n    ) AS first_visit_date,\n    visitStartTime,\n    visitId,\n    totals.transactions AS transactions,\n    device.deviceCategory AS device_category\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20170201' AND '20170228'\n)\nSELECT\n  fullVisitorId,\n  DATE_DIFF(visit_date, first_visit_date, DAY) AS days_to_first_transaction,\n  device_category AS first_transaction_device\nFROM february_sessions\nWHERE transactions > 0\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY fullVisitorId\n  ORDER BY visit_date, visitStartTime, visitId\n) = 1;"
+}

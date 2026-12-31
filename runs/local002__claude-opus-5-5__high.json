@@ -1,0 +1,8 @@
+{
+ "id": "local002",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 17.2,
+ "out_tokens": 1836,
+ "sql": "WITH RECURSIVE daily AS (\n    SELECT date(o.order_purchase_timestamp) AS d,\n           SUM(oi.price) AS sales\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    JOIN products p ON p.product_id = oi.product_id\n    JOIN product_category_name_translation t\n         ON t.product_category_name = p.product_category_name\n    WHERE t.product_category_name_english = 'toys'\n      AND date(o.order_purchase_timestamp) BETWEEN '2017-01-01' AND '2018-08-29'\n    GROUP BY date(o.order_purchase_timestamp)\n),\npts AS (\n    SELECT julianday(d) - julianday('2017-01-01') AS x,\n           sales AS y\n    FROM daily\n),\nmeans AS (\n    SELECT AVG(x) AS mx, AVG(y) AS my FROM pts\n),\ncoef AS (\n    SELECT SUM((p.x - m.mx) * (p.y - m.my)) / SUM((p.x - m.mx) * (p.x - m.mx)) AS b,\n           m.mx, m.my\n    FROM pts p CROSS JOIN means m\n),\nparams AS (\n    SELECT b, my - b * mx AS a FROM coef\n),\ndates(d) AS (\n    SELECT '2018-12-03'\n    UNION ALL\n    SELECT date(d, '+1 day') FROM dates WHERE d < '2018-12-10'\n),\npreds AS (\n    SELECT dt.d,\n           pr.a + pr.b * (julianday(dt.d) - julianday('2017-01-01')) AS pred\n    FROM dates dt CROSS JOIN params pr\n),\nma AS (\n    SELECT d,\n           AVG(pred) OVER (ORDER BY d ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) AS ma5\n    FROM preds\n)\nSELECT SUM(ma5) AS sum_of_moving_averages\nFROM ma\nWHERE d BETWEEN '2018-12-05' AND '2018-12-08';"
+}

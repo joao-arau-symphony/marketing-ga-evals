@@ -1,0 +1,8 @@
+{
+ "id": "bq397",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 11.2,
+ "out_tokens": 373,
+ "sql": "WITH deduplicated AS (\n  SELECT DISTINCT *\n  FROM `data-to-insights.ecommerce.rev_transactions`\n),\ncountry_totals AS (\n  SELECT\n    channelGrouping,\n    geoNetwork_country AS country,\n    SUM(totals_transactions) AS total_transactions\n  FROM deduplicated\n  WHERE geoNetwork_country IS NOT NULL\n    AND totals_transactions > 0\n  GROUP BY channelGrouping, geoNetwork_country\n)\nSELECT\n  channelGrouping,\n  country,\n  total_transactions\nFROM country_totals\nQUALIFY\n  COUNT(*) OVER (PARTITION BY channelGrouping) > 1\n  AND ROW_NUMBER() OVER (\n    PARTITION BY channelGrouping\n    ORDER BY total_transactions DESC, country ASC\n  ) = 1\nORDER BY channelGrouping;"
+}

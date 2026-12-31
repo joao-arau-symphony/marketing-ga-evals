@@ -1,0 +1,8 @@
+{
+ "id": "local034",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 6.8,
+ "out_tokens": 828,
+ "sql": "WITH category_payments AS (\n    -- One row per payment per category, so that orders with several items\n    -- in the same category don't count the same payment more than once\n    SELECT DISTINCT\n        p.product_category_name,\n        op.order_id,\n        op.payment_sequential,\n        op.payment_type\n    FROM olist_order_payments AS op\n    JOIN olist_order_items AS oi\n        ON oi.order_id = op.order_id\n    JOIN olist_products AS p\n        ON p.product_id = oi.product_id\n    WHERE p.product_category_name IS NOT NULL\n),\nmethod_counts AS (\n    SELECT\n        product_category_name,\n        payment_type,\n        COUNT(*) AS payment_count\n    FROM category_payments\n    GROUP BY product_category_name, payment_type\n),\ntop_method_per_category AS (\n    SELECT\n        product_category_name,\n        MAX(payment_count) AS top_payment_count\n    FROM method_counts\n    GROUP BY product_category_name\n)\nSELECT AVG(top_payment_count) AS avg_top_method_payments\nFROM top_method_per_category;"
+}

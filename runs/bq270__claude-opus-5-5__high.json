@@ -1,0 +1,8 @@
+{
+ "id": "bq270",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 15.6,
+ "out_tokens": 1551,
+ "sql": "WITH hit_counts AS (\n  SELECT\n    FORMAT_DATE('%Y%m', PARSE_DATE('%Y%m%d', date)) AS month,\n    COUNTIF(h.eCommerceAction.action_type = '2') AS num_product_view,\n    COUNTIF(h.eCommerceAction.action_type = '3') AS num_add_to_cart,\n    COUNTIF(h.eCommerceAction.action_type = '6') AS num_purchase\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_2017*`,\n    UNNEST(hits) AS h\n  WHERE _TABLE_SUFFIX BETWEEN '0101' AND '0331'\n  GROUP BY month\n)\nSELECT\n  month,\n  num_product_view,\n  num_add_to_cart,\n  num_purchase,\n  ROUND(SAFE_DIVIDE(num_add_to_cart, num_product_view) * 100, 2) AS add_to_cart_rate,\n  ROUND(SAFE_DIVIDE(num_purchase, num_product_view) * 100, 2) AS purchase_rate\nFROM hit_counts\nORDER BY month"
+}

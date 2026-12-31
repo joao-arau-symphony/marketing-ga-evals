@@ -1,0 +1,8 @@
+{
+ "id": "local035",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 11.8,
+ "out_tokens": 1747,
+ "sql": "WITH ordered AS (\n    SELECT\n        geolocation_state AS state,\n        geolocation_city AS city,\n        geolocation_zip_code_prefix AS zip_code_prefix,\n        geolocation_lat AS lat,\n        geolocation_lng AS lng,\n        LAG(geolocation_state) OVER w AS prev_state,\n        LAG(geolocation_city) OVER w AS prev_city,\n        LAG(geolocation_zip_code_prefix) OVER w AS prev_zip_code_prefix,\n        LAG(geolocation_lat) OVER w AS prev_lat,\n        LAG(geolocation_lng) OVER w AS prev_lng\n    FROM olist_geolocation\n    WINDOW w AS (\n        ORDER BY geolocation_state,\n                 geolocation_city,\n                 geolocation_zip_code_prefix,\n                 geolocation_lat,\n                 geolocation_lng\n    )\n),\ndistances AS (\n    SELECT\n        prev_state,\n        prev_city,\n        prev_zip_code_prefix,\n        state,\n        city,\n        zip_code_prefix,\n        -- the argument is clamped to [-1, 1] so rounding errors cannot make ACOS return NULL\n        6371 * ACOS(MIN(1.0, MAX(-1.0,\n            COS(RADIANS(prev_lat)) * COS(RADIANS(lat)) * COS(RADIANS(lng) - RADIANS(prev_lng))\n            + SIN(RADIANS(prev_lat)) * SIN(RADIANS(lat))\n        ))) AS distance_km\n    FROM ordered\n    WHERE prev_lat IS NOT NULL\n)\nSELECT\n    prev_city AS city_1,\n    prev_state AS state_1,\n    prev_zip_code_prefix AS zip_code_prefix_1,\n    city AS city_2,\n    state AS state_2,\n    zip_code_prefix AS zip_code_prefix_2,\n    distance_km\nFROM distances\nORDER BY distance_km DESC\nLIMIT 1;"
+}

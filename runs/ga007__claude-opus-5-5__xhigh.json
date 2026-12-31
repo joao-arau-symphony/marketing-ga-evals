@@ -1,0 +1,8 @@
+{
+ "id": "ga007",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 21.8,
+ "out_tokens": 2615,
+ "sql": "WITH page_views AS (\n  SELECT\n    event_date,\n    event_timestamp,\n    user_pseudo_id,\n    MAX(IF(ep.key = 'page_location', ep.value.string_value, NULL)) AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`,\n    UNNEST(event_params) AS ep\n  WHERE event_name = 'page_view'\n  GROUP BY event_date, event_timestamp, user_pseudo_id\n),\nsegmented AS (\n  SELECT\n    page_location,\n    SPLIT(page_location, '/') AS segs\n  FROM page_views\n),\nclassified AS (\n  SELECT\n    page_location,\n    CASE\n      WHEN ARRAY_LENGTH(segs) >= 5\n        AND STRPOS(ARRAY_REVERSE(segs)[SAFE_OFFSET(0)], '+') > 0\n        AND (\n          LOWER(segs[SAFE_OFFSET(3)]) IN (\n            'accessories', 'apparel', 'brands', 'campus+collection', 'drinkware',\n            'electronics', 'google+redesign', 'lifestyle', 'nest', 'new+2015+logo',\n            'notebooks+journals', 'office', 'shop+by+brand', 'small+goods',\n            'stationery', 'wearables')\n          OR LOWER(segs[SAFE_OFFSET(4)]) IN (\n            'accessories', 'apparel', 'brands', 'campus+collection', 'drinkware',\n            'electronics', 'google+redesign', 'lifestyle', 'nest', 'new+2015+logo',\n            'notebooks+journals', 'office', 'shop+by+brand', 'small+goods',\n            'stationery', 'wearables')\n        )\n      THEN 'PDP'\n      ELSE 'OTHER'\n    END AS page_type\n  FROM segmented\n)\nSELECT\n  ROUND(100 * SAFE_DIVIDE(COUNTIF(page_type = 'PDP'), COUNT(*)), 2) AS pdp_page_view_percentage\nFROM classified"
+}

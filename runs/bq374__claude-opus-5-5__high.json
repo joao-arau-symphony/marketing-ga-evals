@@ -1,0 +1,8 @@
+{
+ "id": "bq374",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 14.8,
+ "out_tokens": 1621,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitNumber,\n    visitStartTime,\n    totals.timeOnSite   AS timeOnSite,\n    totals.transactions AS transactions\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170430'\n),\nnew_users AS (\n  SELECT\n    fullVisitorId,\n    MIN(visitStartTime) AS first_visit_start,\n    LOGICAL_OR(IFNULL(timeOnSite, 0) > 300) AS long_first_visit\n  FROM sessions\n  WHERE visitNumber = 1\n  GROUP BY fullVisitorId\n),\nlater_purchasers AS (\n  SELECT DISTINCT n.fullVisitorId\n  FROM new_users n\n  JOIN sessions s\n    ON s.fullVisitorId = n.fullVisitorId\n  WHERE s.visitNumber > 1\n    AND IFNULL(s.transactions, 0) > 0\n    AND s.visitStartTime > n.first_visit_start\n)\nSELECT\n  100 * SAFE_DIVIDE(\n    COUNT(DISTINCT IF(n.long_first_visit AND p.fullVisitorId IS NOT NULL, n.fullVisitorId, NULL)),\n    COUNT(DISTINCT n.fullVisitorId)\n  ) AS pct_new_users_long_first_visit_and_later_purchase\nFROM new_users n\nLEFT JOIN later_purchasers p\n  ON n.fullVisitorId = p.fullVisitorId"
+}

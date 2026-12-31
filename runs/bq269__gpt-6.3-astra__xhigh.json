@@ -1,0 +1,8 @@
+{
+ "id": "bq269",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 19.7,
+ "out_tokens": 269,
+ "sql": "WITH visitor_pageviews AS (\n  SELECT\n    SUBSTR(date, 1, 6) AS month,\n    fullVisitorId,\n    IF(totals.transactions >= 1, 'purchase', 'non_purchase') AS session_type,\n    SUM(totals.pageviews) AS total_pageviews\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20170601' AND '20170731'\n    AND totals.pageviews IS NOT NULL\n  GROUP BY month, fullVisitorId, session_type\n)\nSELECT\n  month,\n  AVG(IF(session_type = 'purchase', total_pageviews, NULL))\n    AS avg_purchase_pageviews_per_visitor,\n  AVG(IF(session_type = 'non_purchase', total_pageviews, NULL))\n    AS avg_non_purchase_pageviews_per_visitor\nFROM visitor_pageviews\nGROUP BY month\nORDER BY month;"
+}

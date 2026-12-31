@@ -1,0 +1,8 @@
+{
+ "id": "bq268",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 24.7,
+ "out_tokens": 3059,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    date,\n    device.deviceCategory AS deviceCategory,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(hits) AS h\n      WHERE h.transaction.transactionId IS NOT NULL\n    ) AS has_txn\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nuser_dates AS (\n  SELECT\n    fullVisitorId,\n    MIN(date) AS first_visit,\n    MAX(date) AS last_visit,\n    MIN(IF(has_txn, date, NULL)) AS first_txn\n  FROM sessions\n  GROUP BY fullVisitorId\n),\nevents AS (\n  SELECT\n    fullVisitorId,\n    first_visit,\n    COALESCE(first_txn, last_visit) AS event_date,\n    first_txn IS NOT NULL AS is_txn\n  FROM user_dates\n),\nmobile_events AS (\n  SELECT DISTINCT\n    e.fullVisitorId,\n    e.first_visit,\n    e.event_date\n  FROM events AS e\n  JOIN sessions AS s\n    ON s.fullVisitorId = e.fullVisitorId\n   AND s.date = e.event_date\n  WHERE LOWER(s.deviceCategory) = 'mobile'\n    AND (NOT e.is_txn OR s.has_txn)\n)\nSELECT\n  MAX(DATE_DIFF(PARSE_DATE('%Y%m%d', event_date),\n                PARSE_DATE('%Y%m%d', first_visit),\n                DAY)) AS max_days_first_visit_to_last_event\nFROM mobile_events"
+}

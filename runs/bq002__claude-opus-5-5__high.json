@@ -1,0 +1,8 @@
+{
+ "id": "bq002",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 12.7,
+ "out_tokens": 1203,
+ "sql": "WITH product_rev AS (\n  SELECT\n    PARSE_DATE('%Y%m%d', s.date) AS rev_date,\n    s.trafficSource.source AS source,\n    p.productRevenue AS product_revenue\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE s._TABLE_SUFFIX BETWEEN '20170101' AND '20170630'\n    AND p.productRevenue IS NOT NULL\n),\ntop_source AS (\n  SELECT source\n  FROM product_rev\n  GROUP BY source\n  ORDER BY SUM(product_revenue) DESC\n  LIMIT 1\n),\nsrc_rev AS (\n  SELECT r.*\n  FROM product_rev r\n  JOIN top_source t ON r.source = t.source\n),\ndaily AS (\n  SELECT rev_date, SUM(product_revenue) / 1000000 AS rev\n  FROM src_rev\n  GROUP BY rev_date\n),\nweekly AS (\n  SELECT DATE_TRUNC(rev_date, WEEK) AS wk, SUM(product_revenue) / 1000000 AS rev\n  FROM src_rev\n  GROUP BY wk\n),\nmonthly AS (\n  SELECT DATE_TRUNC(rev_date, MONTH) AS mon, SUM(product_revenue) / 1000000 AS rev\n  FROM src_rev\n  GROUP BY mon\n)\nSELECT\n  (SELECT source FROM top_source) AS top_traffic_source,\n  (SELECT MAX(rev) FROM daily)   AS max_daily_product_revenue_millions,\n  (SELECT MAX(rev) FROM weekly)  AS max_weekly_product_revenue_millions,\n  (SELECT MAX(rev) FROM monthly) AS max_monthly_product_revenue_millions"
+}

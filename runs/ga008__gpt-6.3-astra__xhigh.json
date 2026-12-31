@@ -1,0 +1,8 @@
+{
+ "id": "ga008",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 12.6,
+ "out_tokens": 455,
+ "sql": "WITH november_purchasers AS (\n  SELECT DISTINCT user_pseudo_id\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'\n    AND event_name = 'purchase'\n)\nSELECT\n  event_date,\n  COUNT(*) AS total_page_views,\n  SAFE_DIVIDE(COUNT(*), COUNT(DISTINCT user_pseudo_id)) AS avg_page_views_per_user\nFROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\nWHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'\n  AND event_name = 'page_view'\n  AND user_pseudo_id IN (SELECT user_pseudo_id FROM november_purchasers)\nGROUP BY event_date\nORDER BY event_date;"
+}

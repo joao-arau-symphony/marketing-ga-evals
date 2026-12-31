@@ -1,0 +1,8 @@
+{
+ "id": "ga007",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 11.0,
+ "out_tokens": 1363,
+ "sql": "WITH page_views AS (\n  SELECT\n    SPLIT(\n      (SELECT ep.value.string_value\n       FROM UNNEST(event_params) AS ep\n       WHERE ep.key = 'page_location'\n       LIMIT 1),\n      '/'\n    ) AS segments\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_20210102`\n  WHERE event_name = 'page_view'\n),\ncategories AS (\n  SELECT [\n    'accessories',\n    'apparel',\n    'brands',\n    'campus+collection',\n    'drinkware',\n    'electronics',\n    'google+redesign',\n    'lifestyle',\n    'nest',\n    'new+2015+logo',\n    'notebooks+journals',\n    'office',\n    'shop+by+brand',\n    'small+goods',\n    'stationery',\n    'wearables'\n  ] AS names\n),\nclassified AS (\n  SELECT\n    IFNULL(\n      ARRAY_LENGTH(pv.segments) >= 5\n      AND STRPOS(pv.segments[SAFE_OFFSET(ARRAY_LENGTH(pv.segments) - 1)], '+') > 0\n      AND (\n        IFNULL(LOWER(pv.segments[SAFE_OFFSET(3)]) IN UNNEST(c.names), FALSE)\n        OR IFNULL(LOWER(pv.segments[SAFE_OFFSET(4)]) IN UNNEST(c.names), FALSE)\n      ),\n      FALSE\n    ) AS is_pdp\n  FROM page_views AS pv\n  CROSS JOIN categories AS c\n)\nSELECT\n  SAFE_DIVIDE(COUNTIF(is_pdp), COUNT(*)) * 100 AS pdp_page_view_percentage\nFROM classified"
+}

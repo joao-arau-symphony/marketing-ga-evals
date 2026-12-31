@@ -1,0 +1,8 @@
+{
+ "id": "bq268",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 21.7,
+ "out_tokens": 915,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitStartTime,\n    visitNumber,\n    totals.transactions > 0 AS has_transaction,\n    STRUCT(\n      PARSE_DATE('%Y%m%d', date) AS event_date,\n      device.deviceCategory AS device_category\n    ) AS session_event\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nuser_events AS (\n  SELECT\n    fullVisitorId,\n    MIN(session_event.event_date) AS first_visit_date,\n    COALESCE(\n      ARRAY_AGG(\n        IF(has_transaction, session_event, NULL) IGNORE NULLS\n        ORDER BY visitStartTime ASC, visitNumber ASC\n        LIMIT 1\n      )[SAFE_OFFSET(0)],\n      ARRAY_AGG(\n        session_event\n        ORDER BY visitStartTime DESC, visitNumber DESC\n        LIMIT 1\n      )[OFFSET(0)]\n    ) AS last_event\n  FROM sessions\n  GROUP BY fullVisitorId\n)\nSELECT\n  MAX(DATE_DIFF(last_event.event_date, first_visit_date, DAY)) AS max_days\nFROM user_events\nWHERE last_event.device_category = 'mobile';"
+}

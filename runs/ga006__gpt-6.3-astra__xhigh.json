@@ -1,0 +1,8 @@
+{
+ "id": "ga006",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 9.3,
+ "out_tokens": 278,
+ "sql": "WITH purchase_sessions AS (\n  SELECT\n    e.user_pseudo_id,\n    p.value.int_value AS ga_session_id,\n    SUM(e.ecommerce.purchase_revenue_in_usd) AS session_revenue_usd\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e\n  CROSS JOIN UNNEST(e.event_params) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'\n    AND e.event_name = 'purchase'\n    AND e.ecommerce.purchase_revenue_in_usd IS NOT NULL\n    AND e.user_pseudo_id IS NOT NULL\n    AND p.key = 'ga_session_id'\n    AND p.value.int_value IS NOT NULL\n  GROUP BY e.user_pseudo_id, p.value.int_value\n)\nSELECT\n  user_pseudo_id,\n  AVG(session_revenue_usd) AS avg_purchase_revenue_usd_per_session\nFROM purchase_sessions\nGROUP BY user_pseudo_id\nHAVING COUNT(*) > 1;"
+}

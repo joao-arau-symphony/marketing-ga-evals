@@ -1,0 +1,8 @@
+{
+ "id": "local028",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 7.4,
+ "out_tokens": 1021,
+ "sql": "WITH months(month_no, month_name) AS (\n    VALUES\n        ('01', 'January'), ('02', 'February'), ('03', 'March'),\n        ('04', 'April'), ('05', 'May'), ('06', 'June'),\n        ('07', 'July'), ('08', 'August'), ('09', 'September'),\n        ('10', 'October'), ('11', 'November'), ('12', 'December')\n),\ndelivered AS (\n    SELECT\n        order_id,\n        STRFTIME('%Y', order_delivered_customer_date) AS year_no,\n        STRFTIME('%m', order_delivered_customer_date) AS month_no\n    FROM olist_orders\n    WHERE order_status = 'delivered'\n      AND order_delivered_customer_date IS NOT NULL\n)\nSELECT\n    m.month_no,\n    m.month_name,\n    COUNT(CASE WHEN d.year_no = '2016' THEN d.order_id END) AS year_2016,\n    COUNT(CASE WHEN d.year_no = '2017' THEN d.order_id END) AS year_2017,\n    COUNT(CASE WHEN d.year_no = '2018' THEN d.order_id END) AS year_2018\nFROM months AS m\nLEFT JOIN delivered AS d\n    ON d.month_no = m.month_no\nGROUP BY m.month_no, m.month_name\nORDER BY m.month_no;"
+}

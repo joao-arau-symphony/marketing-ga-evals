@@ -1,0 +1,8 @@
+{
+ "id": "bq270",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 23.9,
+ "out_tokens": 2897,
+ "sql": "WITH product_actions AS (\n  SELECT\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', s.date)) AS month,\n    COUNTIF(hit.eCommerceAction.action_type = '2') AS product_detail_views,\n    COUNTIF(hit.eCommerceAction.action_type = '3') AS add_to_carts,\n    COUNTIF(\n      hit.eCommerceAction.action_type = '6'\n      AND product.productRevenue IS NOT NULL\n    ) AS purchases\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n    UNNEST(s.hits) AS hit,\n    UNNEST(hit.product) AS product\n  WHERE _TABLE_SUFFIX BETWEEN '20170101' AND '20170331'\n    AND hit.eCommerceAction.action_type IN ('2', '3', '6')\n    AND COALESCE(product.isImpression, FALSE) = FALSE\n  GROUP BY month\n)\nSELECT\n  month,\n  ROUND(100 * SAFE_DIVIDE(add_to_carts, product_detail_views), 2) AS add_to_cart_conversion_rate_pct,\n  ROUND(100 * SAFE_DIVIDE(purchases, product_detail_views), 2) AS purchase_conversion_rate_pct\nFROM product_actions\nORDER BY month;"
+}

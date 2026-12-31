@@ -1,0 +1,8 @@
+{
+ "id": "bq270",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 11.6,
+ "out_tokens": 1319,
+ "sql": "SELECT\n  FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', s.date)) AS month,\n  ROUND(\n    100 * SAFE_DIVIDE(\n      COUNTIF(h.eCommerceAction.action_type = '3'),\n      COUNTIF(h.eCommerceAction.action_type = '2')\n    ), 2\n  ) AS add_to_cart_conversion_rate_pct,\n  ROUND(\n    100 * SAFE_DIVIDE(\n      COUNTIF(h.eCommerceAction.action_type = '6'),\n      COUNTIF(h.eCommerceAction.action_type = '2')\n    ), 2\n  ) AS purchase_conversion_rate_pct\nFROM\n  `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s,\n  UNNEST(s.hits) AS h\nWHERE\n  s._TABLE_SUFFIX BETWEEN '20170101' AND '20170331'\n  AND h.eCommerceAction.action_type IN ('2', '3', '6')\nGROUP BY\n  month\nORDER BY\n  month;"
+}

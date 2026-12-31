@@ -1,0 +1,8 @@
+{
+ "id": "bq270",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 29.1,
+ "out_tokens": 4647,
+ "sql": "WITH monthly_counts AS (\n  SELECT\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', s.date)) AS month,\n    COUNTIF(h.eCommerceAction.action_type = '2') AS product_detail_views,\n    COUNTIF(h.eCommerceAction.action_type = '3') AS add_to_carts,\n    COUNTIF(h.eCommerceAction.action_type = '6' AND p.productRevenue IS NOT NULL) AS purchases\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_2017*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  CROSS JOIN UNNEST(h.product) AS p\n  WHERE _TABLE_SUFFIX BETWEEN '0101' AND '0331'\n    AND p.isImpression IS NOT TRUE  -- exclude products only shown in lists\n  GROUP BY month\n)\nSELECT\n  month,\n  ROUND(100 * SAFE_DIVIDE(add_to_carts, product_detail_views), 2) AS add_to_cart_conversion_rate_pct,\n  ROUND(100 * SAFE_DIVIDE(purchases, product_detail_views), 2) AS purchase_conversion_rate_pct\nFROM monthly_counts\nORDER BY month;"
+}

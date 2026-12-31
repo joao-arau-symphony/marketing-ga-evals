@@ -1,0 +1,8 @@
+{
+ "id": "bq268",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "secs": 20.2,
+ "out_tokens": 2354,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitStartTime,\n    PARSE_DATE('%Y%m%d', date) AS session_date,\n    LOWER(device.deviceCategory) AS device_category,\n    EXISTS (\n      SELECT 1\n      FROM UNNEST(hits) AS h\n      WHERE h.transaction.transactionId IS NOT NULL\n    ) AS has_transaction\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nfirst_visit AS (\n  SELECT fullVisitorId, MIN(session_date) AS first_visit_date\n  FROM sessions\n  GROUP BY fullVisitorId\n),\nlast_visit AS (\n  SELECT\n    fullVisitorId,\n    ARRAY_AGG(STRUCT(session_date AS d, device_category AS dc)\n              ORDER BY visitStartTime DESC LIMIT 1)[OFFSET(0)] AS ev\n  FROM sessions\n  GROUP BY fullVisitorId\n),\nfirst_transaction AS (\n  SELECT\n    fullVisitorId,\n    ARRAY_AGG(STRUCT(session_date AS d, device_category AS dc)\n              ORDER BY visitStartTime ASC LIMIT 1)[OFFSET(0)] AS ev\n  FROM sessions\n  WHERE has_transaction\n  GROUP BY fullVisitorId\n),\nuser_events AS (\n  SELECT\n    fv.fullVisitorId,\n    fv.first_visit_date,\n    CASE WHEN ft.fullVisitorId IS NOT NULL THEN ft.ev.d  ELSE lv.ev.d  END AS last_event_date,\n    CASE WHEN ft.fullVisitorId IS NOT NULL THEN ft.ev.dc ELSE lv.ev.dc END AS last_event_device\n  FROM first_visit fv\n  JOIN last_visit lv USING (fullVisitorId)\n  LEFT JOIN first_transaction ft USING (fullVisitorId)\n)\nSELECT\n  MAX(DATE_DIFF(last_event_date, first_visit_date, DAY)) AS max_days_first_visit_to_last_event\nFROM user_events\nWHERE last_event_device = 'mobile'"
+}

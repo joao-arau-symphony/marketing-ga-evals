@@ -1,0 +1,8 @@
+{
+ "id": "bq397",
+ "model": "claude-sonnet-5-6",
+ "effort": "xhigh",
+ "secs": 15.2,
+ "out_tokens": 2316,
+ "sql": "WITH sessions AS (\n  -- One row per session. This removes exact duplicate records and also the\n  -- repeated hit and product rows that carry the same session-level total.\n  SELECT DISTINCT\n    fullVisitorId,\n    visitId,\n    date,\n    channelGrouping,\n    geoNetwork_country AS country,\n    totals_transactions AS transactions\n  FROM `data-to-insights.ecommerce.rev_transactions`\n  WHERE totals_transactions > 0\n    AND geoNetwork_country != '(not set)'\n),\ncountry_totals AS (\n  SELECT\n    channelGrouping,\n    country,\n    SUM(transactions) AS total_transactions\n  FROM sessions\n  GROUP BY channelGrouping, country\n)\nSELECT\n  channelGrouping,\n  country,\n  total_transactions\nFROM country_totals\nWHERE TRUE\nQUALIFY\n  COUNT(*) OVER (PARTITION BY channelGrouping) > 1\n  AND RANK() OVER (PARTITION BY channelGrouping ORDER BY total_transactions DESC) = 1\nORDER BY channelGrouping, country;"
+}

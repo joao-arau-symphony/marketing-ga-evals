@@ -1,0 +1,8 @@
+{
+ "id": "bq275",
+ "model": "gpt-6.3-astra",
+ "effort": "xhigh",
+ "secs": 12.4,
+ "out_tokens": 426,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    date AS visit_date,\n    visitStartTime,\n    visitNumber,\n    device.deviceCategory AS device_category,\n    totals.transactions AS transactions,\n    MIN(date) OVER (PARTITION BY fullVisitorId) AS first_visit_date\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n)\nSELECT fullVisitorId\nFROM sessions\nWHERE transactions > 0\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY fullVisitorId\n  ORDER BY visitStartTime, visitNumber\n) = 1\nAND device_category = 'mobile'\nAND visit_date > first_visit_date;"
+}

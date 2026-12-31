@@ -1,0 +1,8 @@
+{
+ "id": "ga011",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 28.4,
+ "out_tokens": 3261,
+ "sql": "WITH page_views AS (\n  SELECT\n    (SELECT MAX(ep.value.string_value)\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'page_location') AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n    AND event_name = 'page_view'\n),\nstore_pages AS (\n  SELECT\n    -- take the path after the host, drop query string / fragment, collapse repeated slashes\n    REGEXP_REPLACE(\n      COALESCE(\n        REGEXP_EXTRACT(page_location,\n          r'(?i)^(?:https?://)?shop\\.googlemerchandisestore\\.com(?::\\d+)?(/[^?#]*)'),\n        '/'\n      ),\n      r'/{2,}', '/'\n    ) AS raw_path\n  FROM page_views\n  WHERE REGEXP_CONTAINS(page_location,\n          r'(?i)^(?:https?://)?shop\\.googlemerchandisestore\\.com(?:[:/?#]|$)')\n),\ncleaned AS (\n  SELECT\n    -- remove trailing slash (keep root '/')\n    IF(LENGTH(raw_path) > 1, RTRIM(raw_path, '/'), raw_path) AS page_path\n  FROM store_pages\n)\nSELECT\n  page_path,\n  COUNT(*) AS total_page_views\nFROM cleaned\nGROUP BY page_path\nORDER BY total_page_views DESC, page_path\nLIMIT 1 OFFSET 1"
+}

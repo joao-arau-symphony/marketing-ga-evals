@@ -1,0 +1,8 @@
+{
+ "id": "bq004",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 7.5,
+ "out_tokens": 985,
+ "sql": "WITH purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_201707*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE p.productRevenue IS NOT NULL\n),\nyoutube_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM purchases\n  WHERE LOWER(product_name) LIKE '%youtube%'\n)\nSELECT\n  product_name,\n  SUM(quantity) AS total_quantity\nFROM purchases\nINNER JOIN youtube_buyers\n  USING (fullVisitorId)\nWHERE LOWER(product_name) NOT LIKE '%youtube%'\nGROUP BY product_name\nORDER BY total_quantity DESC\nLIMIT 1;"
+}

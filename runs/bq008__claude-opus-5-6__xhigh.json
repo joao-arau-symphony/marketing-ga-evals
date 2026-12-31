@@ -1,0 +1,8 @@
+{
+ "id": "bq008",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 16.7,
+ "out_tokens": 1798,
+ "sql": "WITH pageviews AS (\n  SELECT\n    s.fullVisitorId,\n    s.visitId,\n    s.visitStartTime,\n    h.hitNumber,\n    h.time AS hit_time_ms,\n    h.page.pagePath AS page_path\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*` AS s\n  CROSS JOIN UNNEST(s.hits) AS h\n  WHERE s._TABLE_SUFFIX BETWEEN '20170101' AND '20170131'\n    AND s.trafficSource.campaign LIKE '%Data Share%'\n    AND h.type = 'PAGE'\n),\nsequenced AS (\n  SELECT\n    page_path,\n    hit_time_ms,\n    LEAD(page_path) OVER (\n      PARTITION BY fullVisitorId, visitId, visitStartTime\n      ORDER BY hitNumber\n    ) AS next_page,\n    LEAD(hit_time_ms) OVER (\n      PARTITION BY fullVisitorId, visitId, visitStartTime\n      ORDER BY hitNumber\n    ) AS next_hit_time_ms\n  FROM pageviews\n),\nhome_views AS (\n  SELECT\n    next_page,\n    (next_hit_time_ms - hit_time_ms) / 1000 AS seconds_on_home\n  FROM sequenced\n  WHERE page_path LIKE '/home%'\n    AND next_page IS NOT NULL\n)\nSELECT\n  (\n    SELECT next_page\n    FROM home_views\n    GROUP BY next_page\n    ORDER BY COUNT(*) DESC, next_page\n    LIMIT 1\n  ) AS most_common_next_page,\n  (\n    SELECT MAX(seconds_on_home)\n    FROM home_views\n  ) AS max_seconds_on_home"
+}

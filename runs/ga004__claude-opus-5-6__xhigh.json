@@ -1,0 +1,8 @@
+{
+ "id": "ga004",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 8.5,
+ "out_tokens": 960,
+ "sql": "WITH user_info AS (\n  SELECT\n    user_pseudo_id,\n    COUNTIF(event_name = 'page_view') AS page_view_count,\n    COUNTIF(event_name IN ('purchase', 'in_app_purchase')) > 0 AS is_purchaser\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n  GROUP BY user_pseudo_id\n)\nSELECT\n  AVG(IF(is_purchaser, page_view_count, NULL))\n    - AVG(IF(NOT is_purchaser, page_view_count, NULL)) AS avg_pageviews_difference\nFROM user_info"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "bq269",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 6.6,
+ "out_tokens": 680,
+ "sql": "WITH visitor_pageviews AS (\n  SELECT\n    FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', date)) AS month,\n    fullVisitorId,\n    IF(IFNULL(totals.transactions, 0) >= 1, 'purchase', 'non_purchase') AS classification,\n    SUM(totals.pageviews) AS total_pageviews\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20170601' AND '20170731'\n    AND totals.pageviews IS NOT NULL\n  GROUP BY month, fullVisitorId, classification\n)\nSELECT\n  month,\n  AVG(IF(classification = 'purchase', total_pageviews, NULL)) AS avg_pageviews_purchase,\n  AVG(IF(classification = 'non_purchase', total_pageviews, NULL)) AS avg_pageviews_non_purchase\nFROM visitor_pageviews\nGROUP BY month\nORDER BY month"
+}

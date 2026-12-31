@@ -1,0 +1,8 @@
+{
+ "id": "bq004",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 14.5,
+ "out_tokens": 1482,
+ "sql": "WITH purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    p.productQuantity AS quantity\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_201707*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE h.eCommerceAction.action_type = '6'\n    AND p.productRevenue IS NOT NULL\n),\nyoutube_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM purchases\n  WHERE LOWER(product_name) LIKE '%youtube%'\n)\nSELECT\n  pu.product_name\nFROM purchases AS pu\nINNER JOIN youtube_buyers AS yb\n  ON pu.fullVisitorId = yb.fullVisitorId\nWHERE LOWER(pu.product_name) NOT LIKE '%youtube%'\nGROUP BY pu.product_name\nORDER BY SUM(pu.quantity) DESC, pu.product_name\nLIMIT 1"
+}

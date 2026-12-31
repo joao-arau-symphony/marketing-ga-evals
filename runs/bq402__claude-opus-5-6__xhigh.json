@@ -1,0 +1,8 @@
+{
+ "id": "bq402",
+ "model": "claude-opus-5-6",
+ "effort": "xhigh",
+ "secs": 7.4,
+ "out_tokens": 660,
+ "sql": "WITH visitor_transactions AS (\n  SELECT\n    fullVisitorId,\n    SUM(totals.transactions) AS total_transactions  -- NULL when the visitor never purchased\n  FROM `data-to-insights.ecommerce.web_analytics`\n  WHERE fullVisitorId IS NOT NULL\n  GROUP BY fullVisitorId\n)\nSELECT\n  SAFE_DIVIDE(COUNTIF(total_transactions IS NOT NULL), COUNT(*)) AS conversion_rate,\n  AVG(total_transactions) AS avg_transactions_per_purchaser\nFROM visitor_transactions"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "bq010",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 11.5,
+ "out_tokens": 1698,
+ "sql": "WITH purchases AS (\n  SELECT\n    s.fullVisitorId,\n    p.v2ProductName AS product_name,\n    -- Normalise case and apostrophe style for matching\n    LOWER(REPLACE(p.v2ProductName, '\u2019', \"'\")) AS product_key,\n    p.productQuantity AS quantity\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_201707*` AS s,\n    UNNEST(s.hits) AS h,\n    UNNEST(h.product) AS p\n  WHERE h.eCommerceAction.action_type = '6'  -- completed purchase\n    AND p.productRevenue IS NOT NULL\n),\n\nhenley_buyers AS (\n  SELECT DISTINCT fullVisitorId\n  FROM purchases\n  WHERE product_key = \"youtube men's vintage henley\"\n)\n\nSELECT\n  pu.product_name,\n  SUM(pu.quantity) AS total_quantity\nFROM purchases AS pu\nINNER JOIN henley_buyers AS b\n  ON pu.fullVisitorId = b.fullVisitorId\nWHERE pu.product_key != \"youtube men's vintage henley\"\nGROUP BY pu.product_name\nQUALIFY RANK() OVER (ORDER BY SUM(pu.quantity) DESC) = 1;"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "ga011",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 11.3,
+ "out_tokens": 1585,
+ "sql": "WITH page_views AS (\n  SELECT\n    (\n      SELECT ep.value.string_value\n      FROM UNNEST(event_params) AS ep\n      WHERE ep.key = 'page_location'\n    ) AS page_location\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_202012*`\n  WHERE event_name = 'page_view'\n),\ncleaned_urls AS (\n  SELECT\n    -- Drop the query string and fragment, then the protocol, then collapse repeated slashes\n    REGEXP_REPLACE(\n      REGEXP_REPLACE(\n        REGEXP_REPLACE(page_location, r'[?#].*$', ''),\n        r'^[a-zA-Z]+://', ''\n      ),\n      r'/{2,}', '/'\n    ) AS url\n  FROM page_views\n  WHERE page_location IS NOT NULL\n),\npage_paths AS (\n  SELECT\n    REGEXP_EXTRACT(url, r'^([^/]+)') AS hostname,\n    -- Remove the trailing slash, keeping \"/\" for the home page\n    REGEXP_REPLACE(\n      COALESCE(REGEXP_EXTRACT(url, r'^[^/]+(/.*)$'), '/'),\n      r'(.)/$', r'\\1'\n    ) AS page_path\n  FROM cleaned_urls\n)\nSELECT\n  page_path,\n  COUNT(*) AS total_page_views\nFROM page_paths\nWHERE hostname = 'shop.googlemerchandisestore.com'\nGROUP BY page_path\nORDER BY total_page_views DESC, page_path\nLIMIT 1 OFFSET 1;"
+}

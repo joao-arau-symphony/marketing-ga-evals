@@ -1,0 +1,8 @@
+{
+ "id": "bq009",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "secs": 12.3,
+ "out_tokens": 1672,
+ "sql": "WITH monthly AS (\n  SELECT\n    trafficSource.source AS traffic_source,\n    SUBSTR(date, 1, 6) AS month,\n    SUM(totals.totalTransactionRevenue) AS revenue_micros\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_2017*`\n  GROUP BY traffic_source, month\n),\ntop_source AS (\n  SELECT\n    traffic_source\n  FROM monthly\n  GROUP BY traffic_source\n  ORDER BY SUM(revenue_micros) DESC NULLS LAST\n  LIMIT 1\n)\nSELECT\n  traffic_source,\n  -- Divide by 10^6 to undo the stored scaling, then by 10^6 again to express in millions\n  ROUND((MAX(revenue_micros) - MIN(revenue_micros)) / 1e12, 2) AS revenue_difference_millions\nFROM monthly\nINNER JOIN top_source USING (traffic_source)\nGROUP BY traffic_source;"
+}

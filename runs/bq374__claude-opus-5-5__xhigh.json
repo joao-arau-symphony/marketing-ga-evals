@@ -1,0 +1,8 @@
+{
+ "id": "bq374",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 24.2,
+ "out_tokens": 2880,
+ "sql": "WITH sessions AS (\n  SELECT\n    fullVisitorId,\n    visitStartTime,\n    totals.newVisits    AS newVisits,\n    totals.timeOnSite   AS timeOnSite,\n    totals.transactions AS transactions,\n    _TABLE_SUFFIX       AS sfx\n  FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20170801'\n),\nnew_users AS (\n  -- users whose first (new) visit happened between 2016-08-01 and 2017-04-30\n  SELECT\n    fullVisitorId,\n    ARRAY_AGG(STRUCT(visitStartTime, timeOnSite) ORDER BY visitStartTime LIMIT 1)[OFFSET(0)] AS fv\n  FROM sessions\n  WHERE newVisits = 1\n    AND sfx BETWEEN '20160801' AND '20170430'\n  GROUP BY fullVisitorId\n),\nlater_purchasers AS (\n  -- new users who made a purchase in any later visit\n  SELECT DISTINCT n.fullVisitorId\n  FROM new_users n\n  JOIN sessions s\n    ON s.fullVisitorId = n.fullVisitorId\n  WHERE s.visitStartTime > n.fv.visitStartTime\n    AND s.transactions > 0\n)\nSELECT\n  100 * SAFE_DIVIDE(\n    COUNTIF(n.fv.timeOnSite > 300 AND lp.fullVisitorId IS NOT NULL),\n    COUNT(*)\n  ) AS percentage_new_users_long_first_visit_and_later_purchase\nFROM new_users n\nLEFT JOIN later_purchasers lp\n  ON lp.fullVisitorId = n.fullVisitorId"
+}

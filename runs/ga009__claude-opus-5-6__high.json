@@ -1,0 +1,8 @@
+{
+ "id": "ga009",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "secs": 7.5,
+ "out_tokens": 709,
+ "sql": "WITH events AS (\n  SELECT\n    user_pseudo_id,\n    (SELECT ep.value.int_value\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'ga_session_id'\n     LIMIT 1) AS ga_session_id,\n    (SELECT ep.value.string_value\n     FROM UNNEST(event_params) AS ep\n     WHERE ep.key = 'session_engaged'\n     LIMIT 1) AS session_engaged\n  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`\n  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'\n)\nSELECT\n  SAFE_DIVIDE(\n    COUNT(DISTINCT IF(\n      session_engaged = '1',\n      CONCAT(user_pseudo_id, '-', CAST(ga_session_id AS STRING)),\n      NULL\n    )),\n    COUNT(DISTINCT user_pseudo_id)\n  ) AS avg_engaged_sessions_per_user\nFROM events"
+}

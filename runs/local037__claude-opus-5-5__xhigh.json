@@ -1,0 +1,8 @@
+{
+ "id": "local037",
+ "model": "claude-opus-5-5",
+ "effort": "xhigh",
+ "secs": 13.3,
+ "out_tokens": 994,
+ "sql": "WITH category_payment_counts AS (\n    SELECT\n        p.product_category_name,\n        op.payment_type,\n        COUNT(*) AS payment_count\n    FROM olist_order_items oi\n    JOIN olist_products p\n        ON oi.product_id = p.product_id\n    JOIN olist_order_payments op\n        ON oi.order_id = op.order_id\n    WHERE p.product_category_name IS NOT NULL\n    GROUP BY p.product_category_name, op.payment_type\n),\nranked AS (\n    SELECT\n        product_category_name,\n        payment_type,\n        payment_count,\n        ROW_NUMBER() OVER (\n            PARTITION BY product_category_name\n            ORDER BY payment_count DESC\n        ) AS rn\n    FROM category_payment_counts\n)\nSELECT\n    product_category_name,\n    payment_type,\n    payment_count\nFROM ranked\nWHERE rn = 1\nORDER BY payment_count DESC\nLIMIT 3;"
+}
